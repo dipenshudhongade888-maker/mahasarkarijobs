@@ -1,0 +1,11 @@
+MahaSarkariJobs SEO update
+==========================
+
+- The site remains a single index.html application with its existing inline CSS and JavaScript.
+- No external .js or .json data files were added.
+- Added SEO title/description, canonical URL, social metadata, robots directives and inline WebSite structured data.
+- Added a visible HTML fallback list of the existing recruitment entries so the initial HTML contains meaningful job text before JavaScript runs.
+- Added sitemap.xml and robots.txt.
+- Local PDF buttons are disabled in the original data where the referenced file is missing or empty in the uploaded archive.
+- Existing recruitment records and their dates have not been independently verified or rewritten. Please verify each notice and deadline against the official notification before publishing.
+- Sitemap currently lists only the homepage because the uploaded site does not have individual recruitment detail URLs.
