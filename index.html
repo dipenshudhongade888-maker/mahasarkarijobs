@@ -1501,6 +1501,12 @@ function openDetail(i){
     applyEl.classList.remove("disabled");
     applyEl.setAttribute("target", "_blank");
     applyEl.onclick = null;
+    // Force the modal Apply button to match the green card Apply button.
+    applyEl.style.setProperty("background", "#25d366", "important");
+    applyEl.style.setProperty("background-color", "#25d366", "important");
+    applyEl.style.setProperty("color", "#ffffff", "important");
+    applyEl.style.setProperty("border", "1px solid #1fbd5b", "important");
+    applyEl.style.setProperty("box-shadow", "0 3px 10px rgba(37,211,102,.25), inset 0 1px 0 rgba(255,255,255,.35)", "important");
   } else {
     applyEl.style.display = "";
     applyEl.href = "javascript:void(0)";
