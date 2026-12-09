@@ -1,4 +1,4 @@
-name: Expired recruitment cleanup review
+name: Expired recruitment automatic cleanup
 
 on:
   schedule:
@@ -7,11 +7,10 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
-  issues: write
+  contents: write
 
 jobs:
-  prepare-review:
+  cleanup:
     runs-on: ubuntu-latest
     steps:
       - name: Check out repository
@@ -22,40 +21,25 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Prepare expired recruitment report (read-only)
+      - name: Remove jobs after their expired display period
         run: python scripts/expired_cleanup_review.py
 
-      - name: Create approval review issue when candidates exist
-        uses: actions/github-script@v7
-        with:
-          script: |
-            const fs = require('fs');
-            const data = JSON.parse(fs.readFileSync('expired-cleanup-report.json', 'utf8'));
-            if (!data.candidates.length) {
-              core.info('No expired entries are ready for review.');
-              return;
-            }
-            const body = fs.readFileSync('expired-cleanup-report.md', 'utf8');
-            const title = `Expired recruitment cleanup review — ${data.date}`;
-            const { owner, repo } = context.repo;
-            const existing = await github.rest.issues.listForRepo({
-              owner, repo, state: 'all', per_page: 100
-            });
-            const alreadyCreated = existing.data.some(issue =>
-              issue.title === title && !issue.pull_request
-            );
-            if (!alreadyCreated) {
-              await github.rest.issues.create({
-                owner, repo, title, body
-              });
-            } else {
-              core.info('Cleanup review issue already exists; skipping duplicate.');
-            }
+      - name: Commit approved-by-policy cleanup
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -u
+          if git diff --cached --quiet; then
+            echo "No expired job or PDF files to remove."
+          else
+            git commit -m "Automatically remove expired recruitment entries"
+            git push
+          fi
 
-      - name: Upload review report
+      - name: Upload cleanup report
         uses: actions/upload-artifact@v4
         with:
-          name: expired-cleanup-review
+          name: expired-cleanup-report
           path: |
             expired-cleanup-report.md
             expired-cleanup-report.json
