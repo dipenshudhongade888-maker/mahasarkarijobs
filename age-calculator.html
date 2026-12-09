@@ -55,7 +55,7 @@ function ageParts(birth,at){
  if(months<0){years--;months+=12}
  return {years,months,days};
 }
-function addYears(date,years){const y=date.getUTCFullYear()+years,m=date.getUTCMonth(),d=date.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function addYears(date,years){const y=date.getUTCFullYear()+years,m=date.getUTCMonth(),d=date.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}\nfunction subtractYears(date,years){return addYears(date,-years)}
 function fmt(d){return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()}
 el("calculate").addEventListener("click",()=>{
  const birth=parseDate(el("dob").value),cutoff=parseDate(el("cutoff").value);
@@ -67,7 +67,7 @@ el("calculate").addEventListener("click",()=>{
  if(!Number.isFinite(minR)||!Number.isFinite(maxR)||minR<0||maxR<0||minR>100||maxR>100){alert("वयोमर्यादेतील सूट योग्य भरा.");return}
  const age=ageParts(birth,cutoff),lower=min-minR,upper=max+maxR;
  const eligible=age.years>=lower&&age.years<=upper;
- const youngest=addYears(birth,lower),oldest=addYears(birth,upper+1);oldest.setUTCDate(oldest.getUTCDate()-1);
+ const youngest=subtractYears(cutoff,upper),oldest=subtractYears(cutoff,lower);
  const name=el("notice").value.trim();
  box.className="result show";
  box.innerHTML='<h2>वय व पात्रता निकाल</h2>'+(name?'<p><b>भरती:</b> '+escapeHtml(name)+'</p>':'')+
@@ -77,7 +77,7 @@ el("calculate").addEventListener("click",()=>{
  '<div class="detail"><b>लागू किमान वय</b><span>'+lower+' वर्षे</span></div>'+
  '<div class="detail"><b>लागू कमाल वय</b><span>'+upper+' वर्षे</span></div>'+
  '<div class="detail"><b>Cut-off Date</b><span>'+fmt(cutoff)+'</span></div>'+
- '<div class="detail"><b>पात्र जन्मतारीख कालावधी</b><span>'+fmt(youngest)+' ते '+fmt(oldest)+'</span></div>'+
+ '<div class="detail"><b>पात्र जन्मतारीख कालावधी (पासून – पर्यंत)</b><span>'+fmt(youngest)+' ते '+fmt(oldest)+'</span></div>'+
  '<div class="detail"><b>गणनेतील वय</b><span>'+age.years+' वर्षे पूर्ण</span></div></div>'+
  '<p style="margin:12px 0 0;color:#64707f;font-size:13px">गणना फक्त तुम्ही भरलेल्या वयोमर्यादा व सूट यावर आधारित आहे.</p>';
  box.scrollIntoView({behavior:"smooth",block:"nearest"});
