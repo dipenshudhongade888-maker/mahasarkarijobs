@@ -1403,8 +1403,8 @@ function startOfToday(){const n=new Date();n.setHours(0,0,0,0);return n}
 function daysLeft(s){if(!s)return null;const e=parseDate(s);e.setHours(0,0,0,0);
   return Math.round((e-startOfToday())/864e5)}
 function isClosed(j){if(j.closed===true)return true;
-  if(j.closesAtISO)return new Date()>=new Date(j.closesAtISO);
-  const r=daysLeft(j.lastDate);return r!==null&&r<0}
+  if(j.closesAtISO)return new Date()>=new Date(new Date(j.closesAtISO).getTime()+2*864e5);
+  const r=daysLeft(j.lastDate);return r!==null&&r < -2}
 function getDeadline(j){
   if(isClosed(j))return {text:"अर्ज बंद",cls:"red"};
   const r=daysLeft(j.lastDate);
