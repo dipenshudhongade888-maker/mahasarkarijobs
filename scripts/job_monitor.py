@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Discovery-only job lead monitor. Never publishes jobs to the live site."""
+"""Official-source recruitment lead monitor. Discovery only; never publishes jobs."""
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -7,18 +7,60 @@ from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html import unescape
 
+# Curated first-party portals. Not every site exposes an RSS feed or API.
+PORTALS = [
+    ("MPSC", "https://mpsc.gov.in/"),
+    ("MPSC Online Application", "https://mpsconline.gov.in/"),
+    ("Maharashtra Government", "https://www.maharashtra.gov.in/"),
+    ("MahaSwayam Notifications", "https://www.mahaswayam.gov.in/view_notification"),
+    ("Maharashtra Police", "https://www.mahapolice.gov.in/"),
+    ("Maharashtra DTE", "https://dte.maharashtra.gov.in/"),
+    ("Maharashtra DVET", "https://www.dvet.gov.in/"),
+    ("UPSC", "https://upsc.gov.in/"),
+    ("UPSC Online Recruitment", "https://upsconline.nic.in/"),
+    ("SSC", "https://ssc.gov.in/"),
+    ("Railway Recruitment Boards", "https://rrbapply.gov.in/"),
+    ("Indian Railways", "https://indianrailways.gov.in/"),
+    ("IBPS", "https://www.ibps.in/"),
+    ("SBI Careers", "https://sbi.co.in/web/careers"),
+    ("India Post", "https://www.indiapost.gov.in/"),
+    ("India Post GDS", "https://indiapostgdsonline.gov.in/"),
+    ("National Career Service", "https://www.ncs.gov.in/"),
+    ("Employment News", "https://employmentnews.gov.in/"),
+    ("NTA", "https://www.nta.ac.in/"),
+    ("DRDO", "https://www.drdo.gov.in/"),
+    ("ISRO", "https://www.isro.gov.in/"),
+    ("Ministry of Home Affairs", "https://www.mha.gov.in/"),
+    ("BSF Recruitment", "https://rectt.bsf.gov.in/"),
+    ("Indian Army", "https://joinindianarmy.nic.in/"),
+    ("Indian Navy", "https://www.joinindiannavy.gov.in/"),
+    ("Indian Air Force AFCAT", "https://afcat.cdac.in/"),
+    ("Indian Coast Guard", "https://joinindiancoastguard.cdac.in/"),
+    ("RBI Opportunities", "https://opportunities.rbi.org.in/scripts/vacancies.aspx"),
+    ("NABARD Careers", "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26"),
+    ("SEBI Vacancies", "https://www.sebi.gov.in/sebiweb/about/AboutAction.do?doVacancies=yes"),
+]
+
+# Search index is constrained to official domains; each hit still needs manual
+# verification on the original government portal and its notice PDF.
 QUERIES = [
-    'Maharashtra government recruitment OR bharti OR rojgar official notification',
-    'India central government recruitment OR vacancy official notification',
-    'MPSC recruitment OR Maharashtra government jobs notification',
+    'site:mpsc.gov.in OR site:mpsconline.gov.in recruitment OR advertisement OR corrigendum',
+    'site:maharashtra.gov.in OR site:mahaswayam.gov.in OR site:mahapolice.gov.in recruitment OR bharti',
+    'site:gov.in OR site:nic.in recruitment vacancy advertisement notification India',
+    'site:upsc.gov.in OR site:upsconline.nic.in recruitment OR advertisement',
+    'site:ssc.gov.in OR site:rrbapply.gov.in OR site:indianrailways.gov.in recruitment notification',
+    'site:ibps.in OR site:sbi.co.in/web/careers OR site:opportunities.rbi.org.in vacancy recruitment',
+    'site:indiapost.gov.in OR site:indiapostgdsonline.gov.in OR site:ncs.gov.in recruitment vacancy',
+    'site:drdo.gov.in OR site:isro.gov.in OR site:mha.gov.in OR site:rectt.bsf.gov.in recruitment',
+    'site:employmentnews.gov.in government jobs recruitment',
 ]
 BASE = "https://news.google.com/rss/search?q={}&hl=en-IN&gl=IN&ceid=IN:en"
-HEADERS = {"User-Agent": "MahaSarkariJobs-JobMonitor/1.0 (public recruitment discovery)"}
+HEADERS = {"User-Agent": "MahaSarkariJobs-OfficialSourceMonitor/1.1"}
 
 def fetch(query):
     url = BASE.format(urllib.parse.quote(query))
     req = urllib.request.Request(url, headers=HEADERS)
-    with urllib.request.urlopen(req, timeout=25) as response:
+    with urllib.request.urlopen(req, timeout=30) as response:
         root = ET.fromstring(response.read())
     rows = []
     for item in root.findall("./channel/item"):
@@ -36,8 +78,7 @@ def fetch(query):
     return rows
 
 def main():
-    unique = {}
-    errors = []
+    unique, errors = {}, []
     for query in QUERIES:
         try:
             for row in fetch(query):
@@ -47,29 +88,40 @@ def main():
 
     today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
     lines = [
-        f"# MahaSarkariJobs — Daily recruitment leads ({today})",
+        f"# MahaSarkariJobs — Official-source recruitment leads ({today})",
         "",
-        "> **Discovery report only.** News-search results are leads, not verified vacancies. Open the original government/commission/department notice and confirm every detail before approval. Nothing is published to the live website by this workflow.",
+        "> **Discovery only — not verified vacancies.** Search-index results may be delayed or incomplete. Open the original official portal and notice PDF. Confirm post count, eligibility, dates, fee, corrigenda and Apply URL before approval. This workflow never publishes to the live website.",
         "",
-        f"Found **{len(unique)}** unique news leads.",
+        "## Official portals to check",
         "",
     ]
+    for name, url in PORTALS:
+        lines.append(f"- [{name}]({url})")
+    lines += ["", "## New recruitment leads", "", f"Found **{len(unique)}** unique search-index leads.", ""]
     if unique:
         for i, (title, publisher, date, link) in enumerate(sorted(unique.values(), key=lambda x: x[2], reverse=True), 1):
-            lines += [f"## Lead {i}: {title}", f"- Publisher shown by news index: {publisher}", f"- Date: {date}", f"- Discovery link: {link}", "- Official source/PDF: **Not yet verified**", "- Eligibility, vacancies, and last date: **Not yet verified**", ""]
+            lines += [
+                f"### Lead {i}: {title}",
+                f"- Publisher shown by news index: {publisher}",
+                f"- Date: {date}",
+                f"- Discovery result: {link}",
+                "- Official notice/PDF URL: **Needs manual confirmation**",
+                "- Posts, eligibility, fees, deadline and application URL: **Needs official notice verification**",
+                "",
+            ]
     else:
         lines += ["No leads were returned by the discovery feeds today.", ""]
     if errors:
         lines += ["## Feed errors", ""] + [f"- {e}" for e in errors] + [""]
     lines += [
-        "## Approval procedure",
+        "## Review and approval",
         "",
-        "Do not publish based on this report alone. Verify the official notice and application link first. To request publication, share the report/lead in the ChatGPT conversation and explicitly approve the verified job. The live site is not modified automatically.",
+        "Treat each result as an unverified lead. Confirm it on the relevant official portal and read the official PDF, including corrigenda. Share the verified details in the ChatGPT conversation and explicitly approve before any live-site update. No automatic publishing or GitHub Pages data changes are performed.",
         "",
     ]
     with open("job-monitor-report.md", "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
-    print(f"leads={len(unique)}")
+    print(f"leads={len(unique)}; portals={len(PORTALS)}; feed_errors={len(errors)}")
 
 if __name__ == "__main__":
     main()
