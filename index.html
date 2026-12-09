@@ -476,6 +476,14 @@ body.dark .offline-notice p{color:#e6edf3}
   transform:translateY(-1px)
 }
 .detail-btn-apply:hover::after{animation-duration:3.2s}
+#dApplyBtn.detail-btn-apply{
+  background:#25d366!important;color:#fff!important;border:1px solid #1fbd5b!important;
+  box-shadow:0 3px 10px rgba(37,211,102,.25),inset 0 1px 0 rgba(255,255,255,.35)!important;
+}
+#dApplyBtn.detail-btn-apply:hover{
+  background:#25d366!important;color:#fff!important;filter:brightness(1.1);
+  box-shadow:0 5px 14px rgba(37,211,102,.32),inset 0 1px 0 rgba(255,255,255,.45)!important;
+}
 @media(prefers-reduced-motion:reduce){.detail-btn-apply::after{animation:none}}
 .detail-btn-notif{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(11,37,69,.25)}
 body.dark .detail-btn-notif{color:#0d1117;box-shadow:0 4px 14px rgba(88,166,255,.3)}
@@ -1087,11 +1095,11 @@ const JOBS = [
       {label:"अंतिम तारीख",value:"28 डिसेंबर 2026",highlight:true}
     ],
     lastDate:"2026-12-28", closesAtISO:null,
-    applyMode:"online", apply:"https://careers.bhel.in/", applyAvailable:true,
+    applyMode:"online", apply:"https://careers.bhel.in/index.jsp", applyAvailable:true,
     sourceUrl:"https://www.bhel.com/recruitment",
-    pdf:"https://images.bhaskarassets.com/web2images/521/2026/11/bhel_1795850796.pdf", pdfAvailable:true,
-    note:"BHEL चे अधिकृत Careers पोर्टल Apply बटणातून उघडेल. Engineer/Executive Trainee च्या 200 पदांची जाहिरात उपलब्ध आहे; Supervisor Trainee जाहिरात व 415 पदांची एकत्रित संख्या अर्ज करण्यापूर्वी अधिकृत पोर्टलवर स्वतंत्रपणे तपासा.",
-    verificationStatus:"pending", addedDaysAgo:0, views:0
+    pdf:"https://careers.bhel.in/et_st_2027/ET%20Detailed%20AD%202026.pdf", pdfAvailable:true,
+    note:"Engineer/Executive Trainee (Advt. 02/2026) साठी 200 पदे. ऑनलाइन अर्ज 25 नोव्हेंबर ते 28 डिसेंबर 2026 रात्री 11:45 पर्यंत careers.bhel.in वर स्वीकारले जातील. Supervisor Trainee साठी स्वतंत्र Advt. 03/2026 आहे.",
+    verificationStatus:"verified", addedDaysAgo:0, views:0
   },
   {
     title:"Vasai-Virar महानगरपालिका भरती 2026 (156 Posts)",
@@ -1105,10 +1113,10 @@ const JOBS = [
       {label:"अर्जाची अंतिम तारीख",value:"17 डिसेंबर 2026, रात्री 11:55",highlight:true}
     ],
     lastDate:"2026-12-17", closesAtISO:null,
-    applyMode:"online", apply:"https://vvcmc.in/", applyAvailable:true,
+    applyMode:"online", apply:"https://cdn.digialm.com/EForms/configuredHtml/33226/102411/5vyIWOU202GUnXru64/Index.html", applyAvailable:true,
     sourceUrl:"https://vvcmc.in/",
     pdf:"https://vvcmc.in/wp-content/uploads/2026/11/%E0%A4%9C%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%B0%E0%A4%BE%E0%A4%A4%20-%20FINAL.pdf", pdfAvailable:true,
-    note:"अधिकृत जाहिरातीनुसार ऑनलाइन अर्ज vvcmc.in या महानगरपालिकेच्या वेबसाइटवरून करायचा आहे. Apply बटणावरून अधिकृत वेबसाइट उघडेल; भरती/ऑनलाइन अर्ज विभाग निवडा.",
+    note:"महानगरपालिकेच्या अधिकृत भरती पृष्ठावरील ऑनलाइन अर्ज लिंकद्वारे अर्ज करा. अर्जाची अंतिम तारीख 17 डिसेंबर 2026 रात्री 11:55 आहे.",
     verificationStatus:"verified", addedDaysAgo:0, views:0
   },
   {
