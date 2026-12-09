@@ -55,7 +55,9 @@ function ageParts(birth,at){
  if(months<0){years--;months+=12}
  return {years,months,days};
 }
-function addYears(date,years){const y=date.getUTCFullYear()+years,m=date.getUTCMonth(),d=date.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}\nfunction subtractYears(date,years){return addYears(date,-years)}
+function addYears(date,years){const y=date.getUTCFullYear()+years,m=date.getUTCMonth(),d=date.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function subtractYears(date,years){return addYears(date,-years)}
+function addDays(date,days){return new Date(date.getTime()+days*86400000)}
 function fmt(d){return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()}
 el("calculate").addEventListener("click",()=>{
  const birth=parseDate(el("dob").value),cutoff=parseDate(el("cutoff").value);
@@ -67,7 +69,7 @@ el("calculate").addEventListener("click",()=>{
  if(!Number.isFinite(minR)||!Number.isFinite(maxR)||minR<0||maxR<0||minR>100||maxR>100){alert("वयोमर्यादेतील सूट योग्य भरा.");return}
  const age=ageParts(birth,cutoff),lower=min-minR,upper=max+maxR;
  const eligible=age.years>=lower&&age.years<=upper;
- const youngest=subtractYears(cutoff,upper),oldest=subtractYears(cutoff,lower);
+ const youngest=addDays(subtractYears(cutoff,upper+1),1),oldest=subtractYears(cutoff,lower);
  const name=el("notice").value.trim();
  box.className="result show";
  box.innerHTML='<h2>वय व पात्रता निकाल</h2>'+(name?'<p><b>भरती:</b> '+escapeHtml(name)+'</p>':'')+
