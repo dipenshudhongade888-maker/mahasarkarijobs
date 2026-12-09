@@ -1,0 +1,54 @@
+name: Daily Maharashtra GR monitoring
+
+on:
+  schedule:
+    # 09:15 IST (03:45 UTC) daily
+    - cron: "45 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Discover Maharashtra GR leads
+        run: python scripts/gr_monitor.py
+
+      - name: Create daily GR review issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const body = fs.readFileSync('gr-monitor-report.md', 'utf8');
+            const date = new Date().toISOString().slice(0, 10);
+            const title = `Maharashtra GR review — ${date}`;
+            const { owner, repo } = context.repo;
+            const existing = await github.rest.issues.listForRepo({
+              owner, repo, state: 'all', per_page: 100
+            });
+            const alreadyCreated = existing.data.some(issue =>
+              issue.title === title && !issue.pull_request
+            );
+            if (!alreadyCreated) {
+              await github.rest.issues.create({ owner, repo, title, body });
+            } else {
+              core.info('Daily GR review issue already exists; skipping duplicate.');
+            }
+
+      - name: Upload GR monitoring report
+        uses: actions/upload-artifact@v4
+        with:
+          name: maharashtra-gr-monitor-report
+          path: gr-monitor-report.md
+          if-no-files-found: error
