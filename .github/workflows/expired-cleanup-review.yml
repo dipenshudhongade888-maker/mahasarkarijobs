@@ -1,0 +1,62 @@
+name: Expired recruitment cleanup review
+
+on:
+  schedule:
+    # 10:00 IST (04:30 UTC) daily
+    - cron: "30 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  prepare-review:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Prepare expired recruitment report (read-only)
+        run: python scripts/expired_cleanup_review.py
+
+      - name: Create approval review issue when candidates exist
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('expired-cleanup-report.json', 'utf8'));
+            if (!data.candidates.length) {
+              core.info('No expired entries are ready for review.');
+              return;
+            }
+            const body = fs.readFileSync('expired-cleanup-report.md', 'utf8');
+            const title = `Expired recruitment cleanup review — ${data.date}`;
+            const { owner, repo } = context.repo;
+            const existing = await github.rest.issues.listForRepo({
+              owner, repo, state: 'all', per_page: 100
+            });
+            const alreadyCreated = existing.data.some(issue =>
+              issue.title === title && !issue.pull_request
+            );
+            if (!alreadyCreated) {
+              await github.rest.issues.create({
+                owner, repo, title, body
+              });
+            } else {
+              core.info('Cleanup review issue already exists; skipping duplicate.');
+            }
+
+      - name: Upload review report
+        uses: actions/upload-artifact@v4
+        with:
+          name: expired-cleanup-review
+          path: |
+            expired-cleanup-report.md
+            expired-cleanup-report.json
+          if-no-files-found: error
