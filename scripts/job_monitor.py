@@ -90,7 +90,7 @@ def main():
     lines = [
         f"# MahaSarkariJobs — Official-source recruitment leads ({today})",
         "",
-        "> **Discovery only — not verified vacancies.** Search-index results may be delayed or incomplete. Open the original official portal and notice PDF. Confirm post count, eligibility, dates, fee, corrigenda and Apply URL before approval. This workflow never publishes to the live website.",
+        "> **Discovery only — not verified vacancies.** Search-index results may be delayed or incomplete. For every lead, the FINAL verification step must be to open the recruiting department/organisation's own official website (not a news site or job portal), locate the same live notification and official PDF, and cross-check all details. If it cannot be confirmed there, mark it UNVERIFIED and do not recommend or publish it. This workflow never publishes to the live website.",
         "",
         "## Official portals to check",
         "",
@@ -105,8 +105,10 @@ def main():
                 f"- Publisher shown by news index: {publisher}",
                 f"- Date: {date}",
                 f"- Discovery result: {link}",
-                "- Official notice/PDF URL: **Needs manual confirmation**",
-                "- Posts, eligibility, fees, deadline and application URL: **Needs official notice verification**",
+                "- Recruiting department official website: **FINAL CHECK REQUIRED — open the department's own website**",
+                "- Matching live notification + official PDF/corrigendum: **Must be found on that website**",
+                "- Posts, eligibility, age limit, fees, dates, reservation rules and direct Apply URL: **Cross-check against the official notice**",
+                "- Final status: **UNVERIFIED until the department website confirms it**",
                 "",
             ]
     else:
@@ -116,7 +118,7 @@ def main():
     lines += [
         "## Review and approval",
         "",
-        "Treat each result as an unverified lead. Confirm it on the relevant official portal and read the official PDF, including corrigenda. Share the verified details in the ChatGPT conversation and explicitly approve before any live-site update. No automatic publishing or GitHub Pages data changes are performed.",
+        "Mandatory final gate for every lead: visit the recruiting department/organisation's own official website; find the exact notification there; open and read its official PDF and every corrigendum; verify that the notification is current and the Apply link leads to the official application portal. Cross-check organisation, post names/count, eligibility, age limit, category/reservation conditions, fees, opening/closing dates and links. A news article, coaching site, aggregator, social post, or search result is never sufficient proof. If the official department site does not confirm the notice or is inaccessible, label it UNVERIFIED — do not present it as confirmed and do not publish it. Only after this final check should the verified summary be sent for the user's approval. No automatic publishing or GitHub Pages data changes are performed.",
         "",
     ]
     with open("job-monitor-report.md", "w", encoding="utf-8") as f:
