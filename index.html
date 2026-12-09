@@ -1322,7 +1322,7 @@ function cardHTML(j,i){
       <span class="cat" style="background:${c.color}">${c.label}</span>
       <span class="org">${j.org}</span>
     </div>
-    <h3><a href="${j.seoUrl || "#"}" title="भरतीचे संपूर्ण तपशील">${j.title}<span class="arrow">›</span></a></h3>
+    <h3><a href="${j.seoUrl || "#"}" onclick="if(this.getAttribute('href')==='#'){event.preventDefault();openDetail(${i});}" title="भरतीचे संपूर्ण तपशील">${j.title}<span class="arrow">›</span></a></h3>
     <div class="meta">
       ${j.posts?`<span>👥 ${j.posts.toLocaleString("en-IN")} जागा</span>`:""}
       ${j.location?`<span>📍 ${j.location}</span>`:""}
