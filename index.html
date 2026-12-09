@@ -1758,9 +1758,16 @@ function render(){
   const active = pool.filter(({job})=>!isClosed(job));
   const closed = pool.filter(({job})=>isClosed(job));
 
-  const sortFn = sort==="newest"?(a,b)=>(a.job.addedDaysAgo??99)-(b.job.addedDaysAgo??99)
+  // Keep recruitment categories in the requested priority; apply the selected sort within each category.
+  const categoryPriority = ["maharashtra","central-govt","railway","defence","bank","psu","education"];
+  const categoryRank = cat => {
+    const rank = categoryPriority.indexOf(cat);
+    return rank < 0 ? categoryPriority.length : rank;
+  };
+  const selectedSort = sort==="newest"?(a,b)=>(a.job.addedDaysAgo??99)-(b.job.addedDaysAgo??99)
     : sort==="popular"?(a,b)=>(b.job.views||0)-(a.job.views||0)
     : (a,b)=>{const da=daysLeft(a.job.lastDate)??999,db=daysLeft(b.job.lastDate)??999;return da-db};
+  const sortFn = (a,b) => categoryRank(a.job.cat)-categoryRank(b.job.cat) || selectedSort(a,b);
 
   active.sort(sortFn); closed.sort(sortFn);
 
