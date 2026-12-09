@@ -460,8 +460,23 @@ body.dark .offline-notice p{color:#e6edf3}
   font-weight:800;font-size:.95rem;text-align:center;text-decoration:none;
   display:flex;align-items:center;justify-content:center;gap:8px;transition:.15s;
   border:none;cursor:pointer}
-.detail-btn-apply{background:var(--saffron);color:#fff;box-shadow:0 4px 14px rgba(244,115,42,.35)}
-.detail-btn-apply:hover{box-shadow:0 6px 20px rgba(244,115,42,.5);transform:translateY(-1px)}
+.detail-btn-apply{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:var(--wa);color:#fff;border:1px solid #1fbd5b;
+  box-shadow:0 3px 10px rgba(37,211,102,.25),inset 0 1px 0 rgba(255,255,255,.35)
+}
+.detail-btn-apply::after{
+  content:"";position:absolute;top:-65%;left:-75%;width:42%;height:230%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),transparent);
+  transform:rotate(24deg);pointer-events:none;animation:applyShine 6s ease-in-out infinite
+}
+.detail-btn-apply:hover{
+  background:var(--wa);color:#fff;filter:brightness(1.1);
+  box-shadow:0 5px 14px rgba(37,211,102,.32),inset 0 1px 0 rgba(255,255,255,.45);
+  transform:translateY(-1px)
+}
+.detail-btn-apply:hover::after{animation-duration:3.2s}
+@media(prefers-reduced-motion:reduce){.detail-btn-apply::after{animation:none}}
 .detail-btn-notif{background:var(--navy);color:#fff;box-shadow:0 4px 14px rgba(11,37,69,.25)}
 body.dark .detail-btn-notif{color:#0d1117;box-shadow:0 4px 14px rgba(88,166,255,.3)}
 .detail-btn-notif:hover{filter:brightness(1.1);transform:translateY(-1px)}
