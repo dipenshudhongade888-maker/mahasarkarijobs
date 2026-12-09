@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="सरकारी भरतीसाठी जन्मतारीख, वयोमर्यादा, कट-ऑफ तारीख आणि प्रवर्गानुसार सूट वापरून अचूक वय व प्राथमिक वयोपात्रता तपासा.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://dipenshudhongade888-maker.github.io/mahasarkarijobs/age-calculator.html">
+<title>Age & Eligibility Calculator | MahaSarkariJobs</title>
+<style>
+:root{--navy:#0b2545;--navy2:#143a66;--green:#25d366;--bg:#f2f5f9;--card:#fff;--ink:#1b2334;--muted:#64707f;--line:#e3e8ef}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,'Noto Sans Devanagari',sans-serif;line-height:1.55}
+header{background:linear-gradient(120deg,var(--navy),var(--navy2));color:#fff;padding:16px 20px}
+.head{max-width:1050px;margin:auto;display:flex;align-items:center;gap:13px}.head img{height:54px;width:auto;object-fit:contain}.head a{color:#fff;text-decoration:none;font-weight:800;font-size:20px}
+main{max-width:900px;margin:30px auto;padding:0 16px}.intro{text-align:center;margin:0 auto 22px}.intro h1{color:var(--navy);font-size:clamp(25px,4vw,34px);margin:0 0 8px}.intro p{color:var(--muted);margin:0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 26px #0b254510}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:700;font-size:14px}.field input,.field select{width:100%;padding:12px 13px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#172033;font:inherit;min-height:46px}.field small{color:var(--muted);font-size:12px}
+.section-title{grid-column:1/-1;margin:8px 0 -5px;padding-top:8px;border-top:1px solid var(--line);font-weight:800;color:var(--navy)}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.btn{border:0;border-radius:10px;padding:12px 19px;font:inherit;font-weight:800;cursor:pointer}.primary{background:var(--green);color:#073b20;box-shadow:0 4px 12px #25d36640}.secondary{background:#e8eef5;color:var(--navy)}
+.result{display:none;margin-top:20px;border-radius:14px;padding:18px;border:1px solid var(--line);background:#f8fafc}.result.show{display:block}.result h2{margin:0 0 10px;font-size:20px}.age{font-size:27px;font-weight:900;color:var(--navy);margin:6px 0 14px}.status{font-weight:900;font-size:18px}.status.ok{color:#137443}.status.no{color:#b42318}.details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.detail{background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px}.detail b{display:block;font-size:12px;color:var(--muted)}.detail span{font-weight:800}
+.note{margin-top:18px;padding:13px 15px;border-left:4px solid #e6a23c;background:#fff8e8;border-radius:8px;color:#674b16;font-size:13px}
+footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}footer a{color:var(--navy)}
+@media(max-width:640px){.grid,.details{grid-template-columns:1fr}.panel{padding:17px}.head img{height:44px}.head a{font-size:17px}}
+</style>
+</head>
+<body>
+<header><div class="head"><img src="https://i.ibb.co/zVkR01N1/logo-png.png" alt="MahaSarkariJobs"><a href="./">MahaSarkariJobs</a></div></header>
+<main>
+<div class="intro"><h1>Age & Eligibility Calculator</h1><p>सरकारी भरतीसाठी कट-ऑफ तारखेनुसार वय आणि प्राथमिक वयोपात्रता तपासा.</p></div>
+<section class="panel" aria-label="वय पात्रता कॅल्क्युलेटर">
+<div class="grid">
+<div class="field"><label for="dob">जन्मतारीख *</label><input id="dob" type="date" required></div>
+<div class="field"><label for="cutoff">वय मोजण्याची Cut-off Date *</label><input id="cutoff" type="date" required><small>जाहिरातीत दिलेली वय मोजण्याची अंतिम तारीख भरा.</small></div>
+<div class="section-title">जाहिरातीतील वयोमर्यादा</div>
+<div class="field"><label for="minAge">किमान वय (वर्षे) *</label><input id="minAge" type="number" min="0" max="100" step="1" value="18"></div>
+<div class="field"><label for="maxAge">कमाल वय (वर्षे) *</label><input id="maxAge" type="number" min="0" max="100" step="1" value="38"></div>
+<div class="section-title">प्रवर्गानुसार वयोमर्यादेतील सूट</div>
+<div class="field"><label for="category">प्रवर्ग</label><select id="category"><option value="General">खुला / General</option><option value="EWS">EWS</option><option value="OBC">OBC</option><option value="SC">SC</option><option value="ST">ST</option><option value="VJNT">VJ-A / NT-B / NT-C / NT-D</option><option value="PwBD">दिव्यांग / PwBD</option><option value="ExServicemen">माजी सैनिक</option><option value="Other">इतर / जाहिरातीनुसार</option></select><small>प्रवर्ग निवडल्याने सूट आपोआप गृहीत धरली जात नाही.</small></div>
+<div class="field"><label for="maxRelax">कमाल वयातील सूट (वर्षे)</label><input id="maxRelax" type="number" min="0" max="100" step="1" value="0"></div>
+<div class="field"><label for="minRelax">किमान वयातील सूट (वर्षे)</label><input id="minRelax" type="number" min="0" max="100" step="1" value="0"></div>
+<div class="field"><label for="notice">भरती / जाहिरातीचे नाव (ऐच्छिक)</label><input id="notice" type="text" maxlength="100" placeholder="उदा. MPSC Group C 2026"></div>
+</div>
+<div class="actions"><button class="btn primary" id="calculate" type="button">वय व पात्रता तपासा</button><button class="btn secondary" id="reset" type="button">रीसेट</button></div>
+<div class="result" id="result" aria-live="polite"></div>
+<div class="note"><b>महत्त्वाची सूचना:</b> हा कॅल्क्युलेटर दिलेल्या तारखा व वयोमर्यादेवर आधारित प्राथमिक गणना करतो. प्रत्येक भरतीतील प्रवर्गनिहाय सूट, अनुभव, अधिवास, शैक्षणिक पात्रता, लिंगनिहाय अटी आणि इतर नियम अधिकृत जाहिरातीतून तपासणे आवश्यक आहे. चुकीची सूट भरल्यास निकालही चुकीचा येऊ शकतो.</div>
+</section>
+</main>
+<footer><a href="./">मुख्यपृष्ठावर परत जा</a> · MahaSarkariJobs</footer>
+<script>
+const el=id=>document.getElementById(id);
+function parseDate(value){if(!value)return null;const p=value.split("-").map(Number);if(p.length!==3)return null;const d=new Date(Date.UTC(p[0],p[1]-1,p[2]));return d.getUTCFullYear()===p[0]&&d.getUTCMonth()===p[1]-1&&d.getUTCDate()===p[2]?d:null}
+function ageParts(birth,at){
+ let years=at.getUTCFullYear()-birth.getUTCFullYear(),months=at.getUTCMonth()-birth.getUTCMonth(),days=at.getUTCDate()-birth.getUTCDate();
+ if(days<0){months--;const prevMonth=new Date(Date.UTC(at.getUTCFullYear(),at.getUTCMonth(),0));days+=prevMonth.getUTCDate()}
+ if(months<0){years--;months+=12}
+ return {years,months,days};
+}
+function addYears(date,years){const y=date.getUTCFullYear()+years,m=date.getUTCMonth(),d=date.getUTCDate();const last=new Date(Date.UTC(y,m+1,0)).getUTCDate();return new Date(Date.UTC(y,m,Math.min(d,last)))}
+function fmt(d){return String(d.getUTCDate()).padStart(2,"0")+"/"+String(d.getUTCMonth()+1).padStart(2,"0")+"/"+d.getUTCFullYear()}
+el("calculate").addEventListener("click",()=>{
+ const birth=parseDate(el("dob").value),cutoff=parseDate(el("cutoff").value);
+ const min=Number(el("minAge").value),max=Number(el("maxAge").value),minR=Number(el("minRelax").value||0),maxR=Number(el("maxRelax").value||0);
+ const box=el("result");
+ if(!birth||!cutoff){alert("कृपया जन्मतारीख आणि Cut-off Date भरा.");return}
+ if(birth>cutoff){alert("जन्मतारीख Cut-off Date नंतर असू शकत नाही.");return}
+ if(!Number.isFinite(min)||!Number.isFinite(max)||min<0||max<0||min>100||max>100||min>max){alert("किमान वय आणि कमाल वय योग्य भरा.");return}
+ if(!Number.isFinite(minR)||!Number.isFinite(maxR)||minR<0||maxR<0||minR>100||maxR>100){alert("वयोमर्यादेतील सूट योग्य भरा.");return}
+ const age=ageParts(birth,cutoff),lower=min-minR,upper=max+maxR;
+ const eligible=age.years>=lower&&age.years<=upper;
+ const youngest=addYears(birth,lower),oldest=addYears(birth,upper+1);oldest.setUTCDate(oldest.getUTCDate()-1);
+ const name=el("notice").value.trim();
+ box.className="result show";
+ box.innerHTML='<h2>वय व पात्रता निकाल</h2>'+(name?'<p><b>भरती:</b> '+escapeHtml(name)+'</p>':'')+
+ '<div class="age">'+age.years+' वर्षे, '+age.months+' महिने, '+age.days+' दिवस</div>'+
+ '<div class="status '+(eligible?'ok':'no')+'">'+(eligible?'✓ वयोमर्यादेनुसार प्राथमिकदृष्ट्या पात्र':'✕ वयोमर्यादेनुसार पात्र नाही')+'</div>'+
+ '<div class="details"><div class="detail"><b>प्रवर्ग</b><span>'+escapeHtml(el("category").selectedOptions[0].text)+'</span></div>'+
+ '<div class="detail"><b>लागू किमान वय</b><span>'+lower+' वर्षे</span></div>'+
+ '<div class="detail"><b>लागू कमाल वय</b><span>'+upper+' वर्षे</span></div>'+
+ '<div class="detail"><b>Cut-off Date</b><span>'+fmt(cutoff)+'</span></div>'+
+ '<div class="detail"><b>पात्र जन्मतारीख कालावधी</b><span>'+fmt(youngest)+' ते '+fmt(oldest)+'</span></div>'+
+ '<div class="detail"><b>गणनेतील वय</b><span>'+age.years+' वर्षे पूर्ण</span></div></div>'+
+ '<p style="margin:12px 0 0;color:#64707f;font-size:13px">गणना फक्त तुम्ही भरलेल्या वयोमर्यादा व सूट यावर आधारित आहे.</p>';
+ box.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+el("reset").addEventListener("click",()=>{["dob","cutoff","notice"].forEach(id=>el(id).value="");el("minAge").value=18;el("maxAge").value=38;el("minRelax").value=0;el("maxRelax").value=0;el("category").value="General";el("result").className="result";el("result").innerHTML=""});
+</script>
+</body></html>
