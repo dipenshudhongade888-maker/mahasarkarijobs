@@ -285,25 +285,25 @@ body.dark .v-unverified{background:#2e1412;color:#f87171;border-color:#4d1e1e}
 .btn:active{transform:scale(.97)}
 .apply{
   position:relative; overflow:hidden; isolation:isolate;
-  background:linear-gradient(110deg,#d9eee0 0%,#cce8d5 45%,#e6f4e9 55%,#c8e5d1 100%);
-  background-size:180% 100%; background-position:0% 50%;
-  color:#174b2c; border:1px solid rgba(45,110,70,.18);
-  box-shadow:0 2px 7px rgba(55,125,80,.16),inset 0 1px 0 rgba(255,255,255,.75);
-  animation:applyShimmer 6s ease-in-out infinite;
+  background:linear-gradient(110deg,#a9e8bd 0%,#91dca9 38%,#c1f0ce 52%,#8fd9a5 72%,#a9e8bd 100%);
+  background-size:190% 100%; background-position:0% 50%;
+  color:#12472a; border:1px solid rgba(35,115,66,.25);
+  box-shadow:0 3px 10px rgba(49,145,83,.25),inset 0 1px 0 rgba(255,255,255,.68);
+  animation:applyShimmer 5s ease-in-out infinite;
 }
 .apply::after{
-  content:""; position:absolute; z-index:-1; top:-65%; left:-60%;
-  width:28%; height:230%; transform:rotate(22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);
-  animation:applySweep 5.5s ease-in-out infinite; pointer-events:none;
+  content:""; position:absolute; z-index:-1; top:-65%; left:-58%;
+  width:30%; height:230%; transform:rotate(22deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);
+  animation:applySweep 4.5s ease-in-out infinite; pointer-events:none;
 }
 .apply:hover{
-  background-position:100% 50%; color:#103b1b;
-  box-shadow:0 4px 11px rgba(55,125,80,.23),inset 0 1px 0 rgba(255,255,255,.85);
+  background-position:100% 50%; color:#0d3d20;
+  box-shadow:0 5px 14px rgba(49,145,83,.34),inset 0 1px 0 rgba(255,255,255,.78);
   transform:translateY(-1px);
 }
 @keyframes applyShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes applySweep{0%,18%{left:-60%;opacity:0}32%{opacity:.55}62%,100%{left:125%;opacity:0}}
+@keyframes applySweep{0%,18%{left:-58%;opacity:0}32%{opacity:.7}62%,100%{left:125%;opacity:0}}
 @media(prefers-reduced-motion:reduce){.apply,.apply::after{animation:none!important}}
 .pdfbtn{background:var(--navy);color:#fff}
 body.dark .pdfbtn{color:#0d1117}
