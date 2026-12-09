@@ -2,10 +2,9 @@
 """Automatically remove recruitment entries after their expired display window.
 
 Policy:
-- Keep a job active through two full days after lastDate.
-- Show it in the blurred Expired Jobs section from day 3 after lastDate.
-- Remove the job and its unshared local notification PDF(s) on day 8 after lastDate
-  (five full days after it first appears as expired).
+- Remove a job from the active list on its listed lastDate.
+- Show it in the blurred Expired Jobs section for five calendar days, starting on lastDate.
+- Remove the job and its unshared local notification PDF(s) on lastDate + 5 days.
 """
 import json
 import re
@@ -19,7 +18,7 @@ INDEX = ROOT / "index.html"
 REPORT_MD = ROOT / "expired-cleanup-report.md"
 REPORT_JSON = ROOT / "expired-cleanup-report.json"
 IST = ZoneInfo("Asia/Kolkata")
-DELETE_ON_DAY_AFTER_LAST_DATE = 8
+DELETE_ON_DAY_AFTER_LAST_DATE = 5
 
 
 def extract_job_objects(source: str):
@@ -152,7 +151,7 @@ def main():
     report = {
         "date": today.isoformat(),
         "policy": {
-            "activeGraceDaysAfterLastDate": 2,
+            "activeGraceDaysAfterLastDate": 0,
             "expiredDisplayDays": 5,
             "deleteOnDayAfterLastDate": DELETE_ON_DAY_AFTER_LAST_DATE,
         },
@@ -165,7 +164,7 @@ def main():
     lines = [
         f"# MahaSarkariJobs — Automatic expired cleanup ({today.isoformat()})",
         "",
-        "- Active grace period after last date: **2 days**",
+        "- Active grace period after last date: **0 days**",
         "- Blurred Expired Jobs display period: **5 days**",
         f"- Removal threshold: **lastDate + {DELETE_ON_DAY_AFTER_LAST_DATE} days**",
         f"- Removed job records: **{len(removals)}**",
@@ -181,7 +180,7 @@ def main():
         lines += ["", "## Deleted PDFs"] + [f"- {p}" for p in sorted(set(removed_pdfs))]
     REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     REPORT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-    print(f"removed_jobs={len(removals)}; deleted_pdfs={len(set(removed_pdfs))}; policy=2d_active_grace+5d_expired_display")
+    print(f"removed_jobs={len(removals)}; deleted_pdfs={len(set(removed_pdfs))}; policy=0d_active_grace+5d_expired_display")
 
 
 if __name__ == "__main__":
