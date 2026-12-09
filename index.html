@@ -513,12 +513,14 @@ footer a{color:#fff;text-decoration:underline}
   </div>
 
   <nav class="desktop-nav" aria-label="मुख्य नेव्हिगेशन">
-    <a href="#" class="nav-link" data-cat="">सर्व भरती</a>
+    <a href="#" class="nav-link" data-cat="maharashtra">महाराष्ट्र भरती</a>
+    <a href="#" class="nav-link" data-cat="central-govt">केंद्र सरकार</a>
     <a href="#" class="nav-link" data-cat="railway">रेल्वे</a>
+    <a href="#" class="nav-link" data-cat="defence">रक्षा दल</a>
     <a href="#" class="nav-link" data-cat="bank">बँकिंग</a>
     <a href="#" class="nav-link" data-cat="psu">PSU</a>
-    <a href="#" class="nav-link" data-cat="central-govt">केंद्र सरकार</a>
-    <a href="#" class="nav-link" data-cat="defence">रक्षा दल</a>
+    <a href="#" class="nav-link" data-cat="education">शिक्षण</a>
+    <a href="#" class="nav-link" data-cat="">सर्व भरती</a>
   </nav>
 
   <div class="header-actions">
@@ -535,13 +537,14 @@ footer a{color:#fff;text-decoration:underline}
 <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
   <button class="mobile-menu-close" id="mobileMenuClose" aria-label="बंद करा">✕</button>
   <nav aria-label="मोबाइल नेव्हिगेशन">
-    <a href="#" class="mobile-link" data-cat="">🏠 सर्व भरती</a>
+    <a href="#" class="mobile-link" data-cat="maharashtra">महाराष्ट्र भरती</a>
+    <a href="#" class="mobile-link" data-cat="central-govt">🏛️ केंद्र सरकार</a>
     <a href="#" class="mobile-link" data-cat="railway">🚆 रेल्वे</a>
+    <a href="#" class="mobile-link" data-cat="defence">🛡️ रक्षा दल</a>
     <a href="#" class="mobile-link" data-cat="bank">🏦 बँकिंग</a>
     <a href="#" class="mobile-link" data-cat="psu">🏭 PSU</a>
-    <a href="#" class="mobile-link" data-cat="central-govt">🏛️ केंद्र सरकार</a>
-    <a href="#" class="mobile-link" data-cat="defence">🛡️ रक्षा दल</a>
     <a href="#" class="mobile-link" data-cat="education">🎓 शिक्षण</a>
+    <a href="#" class="mobile-link" data-cat="">🏠 सर्व भरती</a>
   </nav>
 </div>
 
@@ -650,6 +653,7 @@ footer a{color:#fff;text-decoration:underline}
    CATEGORIES
 ================================================================ */
 const CAT = {
+  maharashtra:{label:"महाराष्ट्र भरती",color:"#0f766e"},
   railway:{label:"रेल्वे",color:"#2563eb"},
   bank:{label:"बँकिंग",color:"#0e9f6e"},
   psu:{label:"PSU",color:"#d97706"},
@@ -665,7 +669,7 @@ const JOBS = [
   {
     title:"MPSC Group C संयुक्त भरती 2026 (16,717 जागा)",
     org:"महाराष्ट्र लोकसेवा आयोग (MPSC)", posts:16717,
-    cat:"central-govt", location:"महाराष्ट्र",
+    cat:"maharashtra", location:"महाराष्ट्र",
     qualification:"पदानुसार: पदवी / डिप्लोमा / ITI",
     ageLimit:"18 – 40 वर्षे (पदानुसार)",
     eligibility:"AMVI साठी अभियांत्रिकी पदवी + DL; Clerk-Typist साठी पदवी + टायपिंग; Talathi साठी कोणत्याही शाखेची पदवी.",
@@ -685,7 +689,7 @@ const JOBS = [
   {
     title:"महसूल सेवक (कोतवाल) भरती 2026 — ठाणे जिल्हा",
     org:"जिल्हाधिकारी कार्यालय, ठाणे", posts:null,
-    cat:"central-govt", location:"ठाणे, कल्याण, मुरबाड, आंबेरनाथ, भिवंडी, शहापूर",
+    cat:"maharashtra", location:"ठाणे, कल्याण, मुरबाड, आंबेरनाथ, भिवंडी, शहापूर",
     qualification:"10वी / 12वी उत्तीर्ण", ageLimit:"जाहिरातीत पहा",
     eligibility:"ठाणे जिल्ह्यातील संबंधित तालुक्यातील रहिवासी उमेदवार.",
     importantDates:[
@@ -703,7 +707,7 @@ const JOBS = [
   {
     title:"महसूल सेवक (कोतवाल) भरती 2026 — धुळे जिल्हा",
     org:"जिल्हाधिकारी कार्यालय, धुळे", posts:null,
-    cat:"central-govt", location:"शिरपूर व शिंदखेडा तालुका, धुळे",
+    cat:"maharashtra", location:"शिरपूर व शिंदखेडा तालुका, धुळे",
     qualification:"10वी / 12वी उत्तीर्ण", ageLimit:"जाहिरातीत पहा",
     eligibility:"शिरपूर व शिंदखेडा तालुक्यातील रहिवासी उमेदवार.",
     importantDates:[
@@ -741,7 +745,7 @@ const JOBS = [
   {
     title:"GMC Jalna Professor Recruitment 2026 (20 Posts)",
     org:"Government Medical College, Jalna", posts:20,
-    cat:"central-govt", location:"जालना, महाराष्ट्र",
+    cat:"maharashtra", location:"जालना, महाराष्ट्र",
     qualification:"MD / MS / DNB (संबंधित विषय)",
     ageLimit:"Professor: 70; Asst Prof: 40/45",
     eligibility:"Professor (6), Associate Professor (2), Assistant Professor (12). NMC-मान्य वैद्यकीय पदवी आवश्यक.",
@@ -845,7 +849,7 @@ const JOBS = [
   {
     title:"MPSC Assistant (Legal) 2026 (14 Posts)",
     org:"महाराष्ट्र लोकसेवा आयोग (MPSC)", posts:14,
-    cat:"central-govt", location:"महाराष्ट्र",
+    cat:"maharashtra", location:"महाराष्ट्र",
     qualification:"LLB (कायदा पदवी)",
     ageLimit:"पदानुसार",
     eligibility:"Maharashtra Law & Judiciary Department अंतर्गत Assistant (Legal) पदे. LLB आवश्यक.",
@@ -1064,7 +1068,7 @@ const JOBS = [
   {
     title:"अकोला जिल्हा नगरपरिषद व नगरपंचायत भरती 2026 (103 पदे)",
     org:"जिल्हाधिकारी कार्यालय, अकोला — नगरपरिषद प्रशासन", posts:103,
-    cat:"central-govt", location:"अकोट, मूर्तिजापूर, बाळापूर, तेल्हारा, हिवरखेड, पातूर व बार्शीटाकळी",
+    cat:"maharashtra", location:"अकोट, मूर्तिजापूर, बाळापूर, तेल्हारा, हिवरखेड, पातूर व बार्शीटाकळी",
     qualification:"पदानुसार 10वी / 12वी / ITI / डिप्लोमा / पदवी",
     ageLimit:"पदानुसार — अधिकृत जाहिरात व शुद्धिपत्रक तपासा",
     eligibility:"गट-क व गट-ड संवर्गातील विविध पदे. प्रत्येक पदाची शैक्षणिक पात्रता, वयोमर्यादा व इतर अटी अधिकृत जाहिरात आणि 3 डिसेंबरच्या शुद्धिपत्रकानुसार तपासाव्यात.",
@@ -1209,7 +1213,7 @@ const JOBS = [
   {
     title:"Vasai-Virar महानगरपालिका भरती 2026 (156 Posts)",
     org:"Vasai-Virar City Municipal Corporation (VVCMC)", posts:156,
-    cat:"central-govt", location:"वसई-विरार, महाराष्ट्र",
+    cat:"maharashtra", location:"वसई-विरार, महाराष्ट्र",
     qualification:"पदानुसार — 10वी / 12वी / पदवी / डिप्लोमा",
     ageLimit:"पदानुसार — अधिकृत जाहिरातीत पहा",
     eligibility:"गट-क मधील 18 संवर्ग. कनिष्ठ अभियंता (स्थापत्य) 50 पदे व लिपिक-टंकलेखक 50 पदे; इतर संवर्गांची पात्रता PDF मध्ये तपासा.",
