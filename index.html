@@ -285,21 +285,21 @@ body.dark .v-unverified{background:#2e1412;color:#f87171;border-color:#4d1e1e}
 .btn:active{transform:scale(.97)}
 .apply{
   position:relative; overflow:hidden; isolation:isolate;
-  background:linear-gradient(110deg,#a9e8bd 0%,#91dca9 38%,#c1f0ce 52%,#8fd9a5 72%,#a9e8bd 100%);
+  background:linear-gradient(110deg,#087f5b 0%,#0e9f6e 38%,#20b985 52%,#0e9f6e 72%,#087f5b 100%);
   background-size:190% 100%; background-position:0% 50%;
-  color:#12472a; border:1px solid rgba(35,115,66,.25);
-  box-shadow:0 3px 10px rgba(49,145,83,.25),inset 0 1px 0 rgba(255,255,255,.68);
+  color:#fff; border:1px solid rgba(5,92,62,.42);
+  box-shadow:0 3px 10px rgba(14,159,110,.30),inset 0 1px 0 rgba(255,255,255,.22);
   animation:applyShimmer 5s ease-in-out infinite;
 }
 .apply::after{
   content:""; position:absolute; z-index:-1; top:-65%; left:-58%;
   width:30%; height:230%; transform:rotate(22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
   animation:applySweep 4.5s ease-in-out infinite; pointer-events:none;
 }
 .apply:hover{
-  background-position:100% 50%; color:#0d3d20;
-  box-shadow:0 5px 14px rgba(49,145,83,.34),inset 0 1px 0 rgba(255,255,255,.78);
+  background-position:100% 50%; color:#fff;
+  box-shadow:0 5px 14px rgba(14,159,110,.42),inset 0 1px 0 rgba(255,255,255,.28);
   transform:translateY(-1px);
 }
 @keyframes applyShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
