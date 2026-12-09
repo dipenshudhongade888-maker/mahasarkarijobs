@@ -1348,16 +1348,22 @@ function notifyUnavailable(type){
    COUNTDOWN
 ================================================================ */
 function tickCountdowns(){
-  document.querySelectorAll("[data-countdown]").forEach(el=>{
-    const iso = el.dataset.countdown;
-    const end = new Date(iso);
+  document.querySelectorAll("[data-countdown],[data-days-countdown]").forEach(el=>{
+    if(el.dataset.daysCountdown){
+      const remaining = daysLeft(el.dataset.daysCountdown);
+      if(remaining===null){el.textContent="⏱ अंतिम तारीख तपासा";return}
+      if(remaining<0){el.textContent="⏱ अर्ज बंद झाला";return}
+      el.textContent = remaining===0 ? "⏱ आज अंतिम दिवस" : `⏱ ${remaining} दिवस बाकी`;
+      return;
+    }
+    const end = new Date(el.dataset.countdown);
     const diff = end - new Date();
     if(diff<=0){el.textContent="⏱ अर्ज बंद झाला";return}
     const d=Math.floor(diff/864e5);
     const h=Math.floor((diff%864e5)/36e5);
     const m=Math.floor((diff%36e5)/6e4);
-    const s=Math.floor((diff%6e4)/1000);
-    el.innerHTML=`<span>⏱</span> ${d>0?d+"दि ":""}${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")} बाकी`;
+    const sec=Math.floor((diff%6e4)/1000);
+    el.innerHTML=`<span>⏱</span> ${d>0?d+"दि ":""}${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")} बाकी`;
   });
 }
 setInterval(tickCountdowns,1000);
@@ -1442,7 +1448,7 @@ function cardHTML(j,i){
   const closed = isClosed(j);
   const isSaved = saved.has(j.title);
   const isNew = (j.addedDaysAgo??99) <= 2;
-  const showCountdown = !closed && j.closesAtISO && (new Date(j.closesAtISO)-new Date())>0;
+  const showCountdown = !closed && (j.closesAtISO ? (new Date(j.closesAtISO)-new Date())>0 : !!j.lastDate);
   const pop = Math.floor((j.views||0)/100)*100;
 
   return `
@@ -1461,7 +1467,7 @@ function cardHTML(j,i){
         ? `<span style="background:var(--amber);color:#fff;border-color:var(--amber);font-weight:800;">📮 ऑफलाइन अर्ज</span>`
         : ""}
     </div>
-    ${showCountdown?`<div class="countdown" data-countdown="${j.closesAtISO}"></div>`:""}
+    ${showCountdown?`<div class="countdown" ${j.closesAtISO?`data-countdown="${j.closesAtISO}"`:`data-days-countdown="${j.lastDate}"`}></div>`:""}
     ${!closed&&!showCountdown&&j.addedDaysAgo!=null?`<div class="popular"><span class="fire">🔥</span> ${pop.toLocaleString("en-IN")}+ लोकांनी पाहिलं · ${timeAgo(j.addedDaysAgo)}</div>`:""}
     <div>${verifyBadge(j.verificationStatus)}</div>
     ${j.note?`<div class="note">⚠️ ${j.note}</div>`:""}
@@ -1489,7 +1495,7 @@ function openDetail(i){
   const c = CAT[j.cat];
   const d = getDeadline(j);
   const closed = isClosed(j);
-  const showCountdown = !closed && j.closesAtISO && (new Date(j.closesAtISO)-new Date())>0;
+  const showCountdown = !closed && (j.closesAtISO ? (new Date(j.closesAtISO)-new Date())>0 : !!j.lastDate);
 
   document.getElementById("dHeaderTitle").textContent = j.title;
 
@@ -1580,7 +1586,7 @@ function openDetail(i){
       <h1>${j.title}</h1>
       <p class="detail-org">🏢 ${j.org}</p>
       ${closed?`<div class="detail-closed-badge">अर्ज बंद</div>`:""}
-      ${showCountdown?`<div class="countdown detail-countdown" data-countdown="${j.closesAtISO}"></div>`:""}
+      ${showCountdown?`<div class="countdown detail-countdown" ${j.closesAtISO?`data-countdown="${j.closesAtISO}"`:`data-days-countdown="${j.lastDate}"`}></div>`:""}
       <div class="detail-quickfacts">${quickFacts}</div>
     </div>
     ${offlineNoticeHTML}
