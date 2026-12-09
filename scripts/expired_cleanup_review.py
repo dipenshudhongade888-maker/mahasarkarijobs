@@ -97,6 +97,8 @@ def main():
         last_date = js_string(obj, "lastDate")
         if not title or not last_date:
             continue
+        if re.search(r"\bretainExpired\s*:\s*true\b", obj):
+            continue
         try:
             deadline = date.fromisoformat(last_date)
         except ValueError:
