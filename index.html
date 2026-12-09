@@ -204,6 +204,26 @@ body.dark .c-amber{background:#3d2f1a;border-color:#6b5220;color:#fbbf24}
 body.dark .c-yellow{background:#3d381a;border-color:#6b6220;color:#eab308}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.3)}50%{box-shadow:0 0 0 7px rgba(192,57,43,0)}}
 
+/* MAHARASHTRA GR / APPROVED RECRUITMENT NOTICES */
+.gr-section{max-width:1200px;margin:18px auto 0;padding:0 22px;scroll-margin-top:92px}
+.gr-panel{background:linear-gradient(135deg,#fff 0%,#f0fdfa 100%);border:1px solid #99d8ca;
+  border-left:5px solid #0f766e;border-radius:14px;padding:20px 22px;box-shadow:0 5px 18px rgba(15,118,110,.07)}
+.gr-head{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.gr-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;
+  background:#ccfbf1;color:#115e59;border-radius:11px;font-size:1.35rem;flex-shrink:0}
+.gr-head h2{font-size:1.12rem;color:#134e4a}
+.gr-desc{font-size:.84rem;line-height:1.7;color:#475569;margin-bottom:13px}
+.gr-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
+.gr-tag{font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;background:#e6fffa;color:#115e59;border:1px solid #b7eee3}
+.gr-empty{font-size:.82rem;line-height:1.6;padding:11px 13px;border:1px dashed #8bc9bd;border-radius:9px;color:#42645f;background:rgba(255,255,255,.7)}
+body.dark .gr-panel{background:linear-gradient(135deg,#132522,#142d2a);border-color:#28675e;border-left-color:#2dd4bf}
+body.dark .gr-head h2{color:#99f6e4}
+body.dark .gr-desc{color:#c0d2cf}
+body.dark .gr-icon{background:#164e48;color:#99f6e4}
+body.dark .gr-tag{background:#153c36;color:#99f6e4;border-color:#28675e}
+body.dark .gr-empty{background:#10211f;color:#b8d5cf;border-color:#28675e}
+@media(max-width:600px){.gr-section{padding:0 14px}.gr-panel{padding:16px}.gr-head h2{font-size:1rem}}
+
 /* CONTROLS */
 .controls-wrap{background:var(--bg);position:sticky;top:74px;z-index:40;
   border-bottom:1px solid var(--line);padding:12px 22px}
@@ -514,6 +534,7 @@ footer a{color:#fff;text-decoration:underline}
 
   <nav class="desktop-nav" aria-label="मुख्य नेव्हिगेशन">
     <a href="#" class="nav-link" data-cat="maharashtra">महाराष्ट्र भरती</a>
+    <a href="#gr-notifications" class="nav-link">GR अपडेट्स</a>
     <a href="#" class="nav-link" data-cat="central-govt">केंद्र सरकार</a>
     <a href="#" class="nav-link" data-cat="railway">रेल्वे</a>
     <a href="#" class="nav-link" data-cat="defence">रक्षा दल</a>
@@ -538,6 +559,7 @@ footer a{color:#fff;text-decoration:underline}
   <button class="mobile-menu-close" id="mobileMenuClose" aria-label="बंद करा">✕</button>
   <nav aria-label="मोबाइल नेव्हिगेशन">
     <a href="#" class="mobile-link" data-cat="maharashtra">महाराष्ट्र भरती</a>
+    <a href="#gr-notifications" class="mobile-link">📜 GR अपडेट्स</a>
     <a href="#" class="mobile-link" data-cat="central-govt">🏛️ केंद्र सरकार</a>
     <a href="#" class="mobile-link" data-cat="railway">🚆 रेल्वे</a>
     <a href="#" class="mobile-link" data-cat="defence">🛡️ रक्षा दल</a>
@@ -571,6 +593,24 @@ footer a{color:#fff;text-decoration:underline}
   <div class="urgent-title">⏰ लवकर बंद होणाऱ्या भरती</div>
   <div class="strip" id="strip"></div>
 </div>
+
+<!-- MAHARASHTRA GR / APPROVED RECRUITMENT UPDATES -->
+<section class="gr-section" id="gr-notifications" aria-labelledby="grTitle">
+  <div class="gr-panel">
+    <div class="gr-head">
+      <div class="gr-icon" aria-hidden="true">📜</div>
+      <h2 id="grTitle">महाराष्ट्र शासन निर्णय व मंजूर पदभरती</h2>
+    </div>
+    <p class="gr-desc">महाराष्ट्र शासनाच्या अधिकृत GR, विभागीय आदेश आणि अधिसूचनांमधून मंजूर झालेली पदभरती, नवीन पदनिर्मिती व रिक्त पदे भरण्यास मिळालेली मान्यता — केवळ माहिती म्हणून येथे प्रसिद्ध केली जाईल.</p>
+    <div class="gr-tags">
+      <span class="gr-tag">पदभरतीस मंजुरी</span>
+      <span class="gr-tag">नवीन पदनिर्मिती</span>
+      <span class="gr-tag">रिक्त पदे भरण्यास मान्यता</span>
+      <span class="gr-tag">अधिकृत GR / आदेश</span>
+    </div>
+    <div class="gr-empty">सध्या प्रकाशित करण्यासाठी पडताळलेली नवीन GR सूचना उपलब्ध नाही. अधिकृत शासन निर्णय प्राप्त व तपासल्यानंतर येथे विभाग, पदसंख्या, GR क्रमांक, दिनांक आणि अधिकृत PDF लिंकसह माहिती जोडली जाईल. <strong>टीप:</strong> GR म्हणजे अर्ज प्रक्रिया सुरू झाली असे नाही; जाहिरात प्रसिद्ध झाल्यावरच अर्जाची लिंक दिली जाईल.</div>
+  </div>
+</section>
 
 <!-- CONTROLS -->
 <div class="controls-wrap">
