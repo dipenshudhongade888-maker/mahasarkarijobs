@@ -1744,6 +1744,11 @@ window.addEventListener("resize",()=>{
 
 document.querySelectorAll(".nav-link, .mobile-link").forEach(l=>{
   l.addEventListener("click",e=>{
+    const href = l.getAttribute("href");
+    if(href && href !== "#"){
+      if(mobileMenu.classList.contains("open")) closeMobileMenu();
+      return;
+    }
     e.preventDefault();
     const cat = l.dataset.cat || null;
     currentFilter = cat;
