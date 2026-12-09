@@ -1310,17 +1310,10 @@ function isClosed(j){if(j.closed===true)return true;
   const r=daysLeft(j.lastDate);return r!==null&&r<0}
 function getDeadline(j){
   if(isClosed(j))return {text:"अर्ज बंद",cls:"red"};
-  if(j.closesAtISO){
-    const e=new Date(j.closesAtISO),n=new Date(),h=Math.ceil((e-n)/36e5);
-    if(h<=0)return {text:"अर्ज बंद",cls:"red"};
-    if(h<=24)return {text:`आज ${h} तासांत बंद`,cls:"red"};
-    return {text:formatDate(j.lastDate),cls:"amber"};
-  }
   const r=daysLeft(j.lastDate);
   if(r===null)return {text:"तारीख साइटवर पहा",cls:"amber"};
-  if(r===0)return {text:"आज बंद!",cls:"red"};
-  if(r===1)return {text:"उद्या बंद!",cls:"red"};
-  return {text:`${r} दिवस बाकी`,cls:r<=3?"red":r<=7?"amber":"green"};
+  const cls = r<=3 ? "red" : r<=7 ? "amber" : "green";
+  return {text:`अंतिम तारीख: ${formatDate(j.lastDate)}`,cls};
 }
 function timeAgo(days){
   if(days===0)return "आज";
@@ -1363,7 +1356,7 @@ function tickCountdowns(){
     const h=Math.floor((diff%864e5)/36e5);
     const m=Math.floor((diff%36e5)/6e4);
     const sec=Math.floor((diff%6e4)/1000);
-    el.innerHTML=`<span>⏱</span> ${d>0?d+"दि ":""}${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")} बाकी`;
+    el.innerHTML=`<span>⏱</span> ${d>0?d+" दिवस ":""}${String(h).padStart(2,"0")}:${String(m).padStart(2,"0")}:${String(sec).padStart(2,"0")} बाकी`;
   });
 }
 setInterval(tickCountdowns,1000);
