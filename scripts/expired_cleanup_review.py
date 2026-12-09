@@ -1,17 +1,14 @@
 #!/usr/bin/env python3
 """Prepare an approval-only report of expired recruitment entries.
-
-This script is deliberately read-only: it never edits index.html or deletes PDFs.
+This script is read-only: it never edits index.html or deletes PDFs.
 A listing becomes a candidate only after its lastDate plus a 2-day grace period.
 """
 import json
-import os
 import re
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urlparse
 from zoneinfo import ZoneInfo
-from datetime import datetime
 
 ROOT = Path(".")
 INDEX = ROOT / "index.html"
@@ -24,24 +21,21 @@ def extract_job_objects(source: str):
     marker = "const JOBS = ["
     start = source.find(marker)
     if start < 0:
-        raise RuntimeError("Could not find 'const JOBS = [' in index.html")
+        raise RuntimeError("Could not find const JOBS array in index.html")
     i = start + len(marker)
-    objects = []
-    depth = 0
-    in_string = None
-    escaped = False
-    obj_start = None
+    objects, depth = [], 0
+    in_string, escaped, obj_start = None, False, None
     while i < len(source):
         ch = source[i]
         if in_string:
             if escaped:
                 escaped = False
-            elif ch == "\\\\":
+            elif ch == "\\":
                 escaped = True
             elif ch == in_string:
                 in_string = None
         else:
-            if ch in ('"', "'", "`"):
+            if ch in ('"', "'", chr(96)):
                 in_string = ch
             elif ch == "{":
                 if depth == 0:
@@ -59,29 +53,29 @@ def extract_job_objects(source: str):
 
 
 def js_string(obj: str, key: str):
-    match = re.search(r'\\b' + re.escape(key) + r'\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"', obj)
+    pattern = r'\b' + re.escape(key) + r'\s*:\s*"((?:\\.|[^"\\])*)"'
+    match = re.search(pattern, obj)
     return match.group(1) if match else None
 
 
 def local_pdf_paths(obj: str):
+    """Return only explicit repository-relative PDF references; never guess by basename."""
     found = set()
-    urls = re.findall(r'"([^"]+\\.pdf(?:\\?[^"]*)?)"', obj, flags=re.I)
-    for value in urls:
+    values = re.findall(r'"([^"]+\.pdf(?:\?[^"]*)?)"', obj, flags=re.I)
+    for value in values:
         path = urlparse(value).path
-        candidates = []
         if path.startswith("/mahasarkarijobs/"):
-            candidates.append(path[len("/mahasarkarijobs/"):])
-        elif path.startswith("/"):
-            candidates.append(path.lstrip("/"))
-        elif not path.startswith(("http://", "https://")):
-            candidates.append(path)
-        basename = Path(path).name
-        if basename:
-            candidates.extend([f"pdfs/{basename}", basename])
-        for rel in candidates:
-            rel = rel.split("?", 1)[0]
-            if rel.lower().endswith(".pdf") and (ROOT / rel).is_file():
-                found.add(rel)
+            rel = path[len("/mahasarkarijobs/"):]
+        elif path.startswith("/pdfs/"):
+            rel = path.lstrip("/")
+        elif path.startswith("pdfs/"):
+            rel = path
+        elif not path.startswith(("http://", "https://", "/")):
+            rel = path
+        else:
+            continue
+        if rel.lower().endswith(".pdf") and (ROOT / rel).is_file():
+            found.add(rel)
     return sorted(found)
 
 
@@ -98,7 +92,6 @@ def main():
             deadline = date.fromisoformat(last_date)
         except ValueError:
             continue
-        # A candidate only after the deadline day and the two full grace days.
         eligible_on = deadline + timedelta(days=GRACE_DAYS + 1)
         if today < eligible_on:
             continue
@@ -126,13 +119,13 @@ def main():
                 f"## {number}. {item['title']}",
                 f"- Application last date: **{item['lastDate']}**",
                 f"- Eligible for review from: {item['eligibleFrom']}",
-                "- Proposed website action: remove this job record from `index.html` after approval.",
+                "- Proposed website action: remove this job record from index.html after approval.",
             ]
             if item["pdfFiles"]:
                 lines.append("- Associated repository PDF(s) proposed for deletion after approval:")
-                lines.extend([f"  - `{p}`" for p in item["pdfFiles"]])
+                lines.extend([f"  - {p}" for p in item["pdfFiles"]])
             else:
-                lines.append("- Associated repository PDF: **No matching local PDF found** (external PDF links are not deleted).")
+                lines.append("- Associated repository PDF: **No explicit matching local PDF reference found** (external PDF links are not deleted).")
             lines.append("")
     lines += [
         "## Approval process",
