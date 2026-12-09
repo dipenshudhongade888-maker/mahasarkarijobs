@@ -19,7 +19,7 @@ INDEX = ROOT / "index.html"
 REPORT_MD = ROOT / "expired-cleanup-report.md"
 REPORT_JSON = ROOT / "expired-cleanup-report.json"
 IST = ZoneInfo("Asia/Kolkata")
-DELETE_ON_DAY_AFTER_LAST_DATE = 8  # 2-day grace + 5 expired-display days + deletion day
+DELETE_ON_DAY_AFTER_LAST_DATE = 8
 
 
 def extract_job_objects(source: str):
@@ -39,7 +39,7 @@ def extract_job_objects(source: str):
         if in_string:
             if escaped:
                 escaped = False
-            elif ch == "\\\\":
+            elif ch == "\\":
                 escaped = True
             elif ch == in_string:
                 in_string = None
@@ -62,14 +62,14 @@ def extract_job_objects(source: str):
 
 
 def js_string(obj: str, key: str):
-    pattern = r'\\b' + re.escape(key) + r'\\s*:\\s*"((?:\\\\.|[^"\\\\])*)"'
+    pattern = r'\b' + re.escape(key) + r'\s*:\s*"((?:\\.|[^"\\])*)"'
     match = re.search(pattern, obj)
     return match.group(1) if match else None
 
 
 def local_pdf_paths(obj: str):
     found = set()
-    values = re.findall(r'"([^"]+\\.pdf(?:\\?[^"]*)?)"', obj, flags=re.I)
+    values = re.findall(r'"([^"]+\.pdf(?:\?[^"]*)?)"', obj, flags=re.I)
     for value in values:
         path = urlparse(value).path
         if path.startswith("/mahasarkarijobs/"):
@@ -118,22 +118,24 @@ def main():
     for obj in remaining_objects:
         remaining_pdf_refs.update(local_pdf_paths(obj))
 
-    # Remove object blocks from right to left, consuming their following comma;
-    # if an object is last in the array, consume its preceding comma instead.
     updated = source
+    current_array_end = array_end
     for item in sorted(removals, key=lambda x: x["start"], reverse=True):
         start, end = item["start"], item["end"]
-        next_comma = updated.find(",", end, array_end)
+        next_comma = updated.find(",", end, current_array_end)
         if next_comma != -1:
+            removed_length = next_comma + 1 - start
             updated = updated[:start] + updated[next_comma + 1:]
         else:
             prev_comma = updated.rfind(",", array_start, start)
             if prev_comma == -1:
+                removed_length = end - start
                 updated = updated[:start] + updated[end:]
             else:
+                removed_length = end - prev_comma
                 updated = updated[:prev_comma] + updated[end:]
+        current_array_end -= removed_length
 
-    # Write index only if actual job records were eligible.
     if removals:
         INDEX.write_text(updated, encoding="utf-8")
 
@@ -177,7 +179,7 @@ def main():
         lines.append("No expired entries reached the removal date today.")
     if removed_pdfs:
         lines += ["", "## Deleted PDFs"] + [f"- {p}" for p in sorted(set(removed_pdfs))]
-    REPORT_MD.write_text("\\n".join(lines) + "\\n", encoding="utf-8")
+    REPORT_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
     REPORT_JSON.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"removed_jobs={len(removals)}; deleted_pdfs={len(set(removed_pdfs))}; policy=2d_active_grace+5d_expired_display")
 
