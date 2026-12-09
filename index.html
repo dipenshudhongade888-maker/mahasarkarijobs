@@ -284,27 +284,16 @@ body.dark .v-unverified{background:#2e1412;color:#f87171;border-color:#4d1e1e}
   display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:.15s}
 .btn:active{transform:scale(.97)}
 .apply{
-  position:relative; overflow:hidden; isolation:isolate;
-  background:linear-gradient(110deg,#087f5b 0%,#0e9f6e 38%,#20b985 52%,#0e9f6e 72%,#087f5b 100%);
-  background-size:190% 100%; background-position:0% 50%;
-  color:#fff; border:1px solid rgba(5,92,62,.42);
-  box-shadow:0 3px 10px rgba(14,159,110,.30),inset 0 1px 0 rgba(255,255,255,.22);
-  animation:applyShimmer 5s ease-in-out infinite;
-}
-.apply::after{
-  content:""; position:absolute; z-index:-1; top:-65%; left:-58%;
-  width:30%; height:230%; transform:rotate(22deg);
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.32),transparent);
-  animation:applySweep 4.5s ease-in-out infinite; pointer-events:none;
+  background:#4ade80;
+  color:#0b2545;
+  border:1px solid #22c55e;
+  box-shadow:0 3px 9px rgba(34,197,94,.22);
 }
 .apply:hover{
-  background-position:100% 50%; color:#fff;
-  box-shadow:0 5px 14px rgba(14,159,110,.42),inset 0 1px 0 rgba(255,255,255,.28);
+  background:#4ade80; color:#0b2545;
+  box-shadow:0 4px 12px rgba(34,197,94,.32);
   transform:translateY(-1px);
 }
-@keyframes applyShimmer{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
-@keyframes applySweep{0%,18%{left:-58%;opacity:0}32%{opacity:.7}62%,100%{left:125%;opacity:0}}
-@media(prefers-reduced-motion:reduce){.apply,.apply::after{animation:none!important}}
 .pdfbtn{background:var(--navy);color:#fff}
 body.dark .pdfbtn{color:#0d1117}
 .btn-official{background:transparent;color:var(--navy);border:1.5px solid var(--navy);box-shadow:none}
@@ -528,6 +517,7 @@ footer a{color:#fff;text-decoration:underline}
     <a href="#" class="nav-link" data-cat="railway">रेल्वे</a>
     <a href="#" class="nav-link" data-cat="bank">बँकिंग</a>
     <a href="#" class="nav-link" data-cat="psu">PSU</a>
+    <a href="#" class="nav-link" data-cat="central-govt">केंद्र सरकार</a>
     <a href="#" class="nav-link" data-cat="defence">रक्षा दल</a>
   </nav>
 
