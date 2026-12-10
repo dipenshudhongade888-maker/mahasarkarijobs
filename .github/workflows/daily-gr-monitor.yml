@@ -30,7 +30,11 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const body = fs.readFileSync('gr-monitor-report.md', 'utf8');
+            const fullReport = fs.readFileSync('gr-monitor-report.md', 'utf8');
+            const maxIssueChars = 60000;
+            const body = fullReport.length > maxIssueChars
+              ? fullReport.slice(0, maxIssueChars) + '\\n\\n---\\n**Issue preview shortened to fit GitHub’s limit. The complete report is attached as a workflow artifact.**'
+              : fullReport;
             const date = new Date().toISOString().slice(0, 10);
             const title = `Maharashtra GR review — ${date}`;
             const { owner, repo } = context.repo;
