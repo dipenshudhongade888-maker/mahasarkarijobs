@@ -1,6 +1,9 @@
 name: Daily government job monitoring
 
 on:
+  push:
+    paths:
+      - ".github/workflows/daily-job-monitor.yml"
   schedule:
     # 09:00 IST (03:30 UTC) daily
     - cron: "30 3 * * *"
