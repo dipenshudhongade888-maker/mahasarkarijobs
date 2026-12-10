@@ -1877,6 +1877,7 @@ const mobileMenu = document.getElementById("mobileMenu");
 const mobileMenuClose = document.getElementById("mobileMenuClose");
 function openMobileMenu(){
   mobileMenu.classList.add("open");
+  mobileMenu.removeAttribute("inert");
   mobileMenu.setAttribute("aria-hidden","false");
   menuToggle.setAttribute("aria-expanded","true");
   document.body.classList.add("menu-open");
@@ -1885,6 +1886,7 @@ function openMobileMenu(){
 }
 function closeMobileMenu(){
   mobileMenu.classList.remove("open");
+  mobileMenu.setAttribute("inert","");
   mobileMenu.setAttribute("aria-hidden","true");
   menuToggle.setAttribute("aria-expanded","false");
   document.body.classList.remove("menu-open");
