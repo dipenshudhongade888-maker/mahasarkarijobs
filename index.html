@@ -672,7 +672,7 @@ footer a{color:#fff;text-decoration:underline}
     </div>
     <div class="hero-cta">
       <button class="btn-hero btn-primary" onclick="scrollToSearch()">🔍 नोकरी शोधा</button>
-      <button class="btn-hero btn-ghost" onclick="scrollToCTA()">🔔 अलर्ट मिळवा</button>
+      <button class="btn-hero btn-ghost" onclick="scrollToSearch()">🔔 भरती अपडेट्स पाहा</button>
     </div>
   </div>
 </section>
@@ -751,19 +751,6 @@ footer a{color:#fff;text-decoration:underline}
   <div class="big">🔍</div>
   <div>काही सापडलं नाही.</div>
   <div style="margin-top:6px;font-size:.85rem">वेगळे फिल्टर किंवा शोध शब्द वापरून पहा.</div>
-</div>
-
-<!-- BOTTOM CTA -->
-<div class="bottom-cta" id="ctaSection">
-  <div class="cta-card">
-    <h3>📲 नवीन भरती WhatsApp वर मिळवा</h3>
-    <p>तुमची संपर्क माहिती या ब्राउझरमध्ये जतन करा. सध्या प्रत्यक्ष WhatsApp किंवा ईमेल अलर्ट पाठवले जात नाहीत.</p>
-    <form class="cta-form" id="ctaForm">
-      <input type="text" id="ctaEmail" placeholder="तुमचा WhatsApp नंबर किंवा ईमेल" aria-label="WhatsApp नंबर किंवा ईमेल" required/>
-      <button type="submit">या ब्राउझरमध्ये सेव्ह करा</button>
-    </form>
-    <div id="ctaStatus" style="margin-top:12px;font-size:.85rem"></div>
-  </div>
 </div>
 
 <!-- DETAIL VIEW -->
@@ -1903,20 +1890,6 @@ function scrollToSearch(){
   document.getElementById("q").focus();
   window.scrollTo({top:document.querySelector('.controls-wrap').offsetTop-80,behavior:'smooth'});
 }
-function scrollToCTA(){
-  document.getElementById("ctaSection").scrollIntoView({behavior:"smooth",block:"center"});
-  setTimeout(()=>document.getElementById("ctaEmail").focus(),500);
-}
-document.getElementById("ctaForm").addEventListener("submit",e=>{
-  e.preventDefault();
-  const v = document.getElementById("ctaEmail").value.trim();
-  if(!v)return;
-  store.set("subscribed",v);
-  document.getElementById("ctaStatus").innerHTML =
-    `<span style="color:#4ade80">✔ माहिती या ब्राउझरमध्ये सेव्ह झाली. सध्या प्रत्यक्ष अलर्ट पाठवले जात नाहीत.</span>`;
-  toast("माहिती ब्राउझरमध्ये सेव्ह झाली","✅");
-  e.target.reset();
-});
 
 /* ================================================================
    SKELETON + INIT
