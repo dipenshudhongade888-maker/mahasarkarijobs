@@ -6,7 +6,6 @@ on:
       - "scripts/gr_monitor.py"
       - ".github/workflows/daily-gr-monitor.yml"
   schedule:
-    # 09:15 IST (03:45 UTC) daily
     - cron: "45 3 * * *"
   workflow_dispatch:
 
@@ -20,15 +19,12 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
-
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
-
       - name: Discover Maharashtra GR leads
         run: python scripts/gr_monitor.py
-
       - name: Create daily GR review issue
         uses: actions/github-script@v7
         with:
@@ -40,7 +36,7 @@ jobs:
               ? fullReport.slice(0, maxIssueChars) + '\n\n---\n**Issue preview shortened to fit GitHub’s limit. The complete report is attached as a workflow artifact.**'
               : fullReport;
             const date = new Date().toISOString().slice(0, 10);
-            const title = \`Maharashtra GR review — \${date}\`;
+            const title = 'Maharashtra GR review — ' + date;
             const { owner, repo } = context.repo;
             const existing = await github.rest.issues.listForRepo({
               owner, repo, state: 'all', per_page: 100
@@ -53,7 +49,6 @@ jobs:
             } else {
               core.info('Daily GR review issue already exists; skipping duplicate.');
             }
-
       - name: Upload complete GR monitoring report
         uses: actions/upload-artifact@v4
         with:
