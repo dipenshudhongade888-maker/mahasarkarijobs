@@ -737,14 +737,14 @@ footer a{color:#fff;text-decoration:underline}
   <div class="filters" id="filters" style="max-width:1200px;margin:10px auto 0"></div>
 </div>
 
-<div class="grid" id="grid">
-  <section class="seo-intro" aria-label="MahaSarkariJobs माहिती" style="grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;line-height:1.8">
-    <h2 style="font-size:1.1rem;margin-bottom:8px">महाराष्ट्र सरकारी नोकरी आणि सरकारी भरती अपडेट्स</h2>
-    <p>MahaSarkariJobs वर महाराष्ट्र व भारतातील सरकारी नोकरीच्या संधी, MPSC, रेल्वे, बँकिंग, PSU, संरक्षण, शिक्षण आणि केंद्र सरकारी भरतींची माहिती पाहा. पात्रता, रिक्त पदे, अर्ज प्रक्रिया आणि महत्त्वाच्या तारखा तपासण्यासाठी संबंधित अधिकृत भरती जाहिरात व अधिकृत संकेतस्थळाला प्राधान्य द्या.</p>
-    <p style="margin-top:8px">भरतीची माहिती बदलू शकते. अर्ज करण्यापूर्वी अधिकृत अधिसूचना वाचून पदांची संख्या, पात्रता, शुल्क आणि अंतिम तारीख स्वतः पडताळा.</p>
-  </section>
-
-</div>
+<section class="seo-intro" aria-label="MahaSarkariJobs माहिती" style="max-width:1200px;margin:14px auto;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px;line-height:1.8">
+  <h2 style="font-size:1.15rem;margin-bottom:8px">महाराष्ट्र सरकारी नोकरी आणि सरकारी भरती अपडेट्स</h2>
+  <p>MahaSarkariJobs वर महाराष्ट्र शासन, MPSC, महानगरपालिका, रेल्वे, बँकिंग, PSU, संरक्षण, शिक्षण आणि केंद्र सरकारी संस्थांच्या भरतींची माहिती एकाच ठिकाणी पाहता येते. प्रत्येक नोंदीत उपलब्धतेनुसार पदसंख्या, शैक्षणिक पात्रता, वयोमर्यादा, शुल्क, महत्त्वाच्या तारखा, अर्जाची पद्धत आणि अधिकृत जाहिरात दिली जाते.</p>
+  <h3 style="font-size:1rem;margin:12px 0 5px">भरतीची माहिती कशी तपासावी?</h3>
+  <p>अर्ज करण्यापूर्वी संबंधित संस्थेची मूळ जाहिरात PDF वाचा. पदांची संख्या, पात्रता, वयोमर्यादा, आरक्षण, शुल्क आणि अंतिम तारीख अधिकृत सूचनेशी जुळवा. अर्ज लिंक उपलब्ध नसल्यास अधिकृत सूचना तपासूनच पुढे जा. भरतीची तारीख किंवा अटी बदलल्यास अधिकृत संस्थेची नवीन सूचना अंतिम मानावी.</p>
+  <p style="margin-top:8px">MahaSarkariJobs ही स्वतंत्र माहितीपर वेबसाइट आहे; ती कोणत्याही सरकारी विभागाची अधिकृत वेबसाइट नाही. आमची पडताळणी पद्धत आणि वेबसाइटविषयी अधिक माहितीसाठी <a href="about.html" style="color:var(--navy);font-weight:700;text-decoration:underline">आमच्याविषयी व संपादकीय धोरण</a> वाचा.</p>
+</section>
+<div class="grid" id="grid"></div>
 <div class="slabel" id="closedLabel" style="display:none">⬇ बंद झालेल्या भरती</div>
 <div class="grid" id="closedGrid"></div>
 <div class="empty" id="empty" style="display:none">
@@ -792,7 +792,7 @@ footer a{color:#fff;text-decoration:underline}
 
 <footer>
   ⚠️ भरतीची माहिती बदलू शकते. अर्ज करण्यापूर्वी अधिकृत जाहिरात वाचा आणि तपशील पडताळा.<br/>
-  <a href="privacy-policy.html">गोपनीयता धोरण</a> · <a href="disclaimer.html">अस्वीकरण</a> · MahaSarkariJobs
+  <a href="about.html">आमच्याविषयी</a> · <a href="privacy-policy.html">गोपनीयता धोरण</a> · <a href="disclaimer.html">अस्वीकरण</a> · MahaSarkariJobs
 </footer>
 
 <script>
@@ -1309,13 +1309,13 @@ function daysLeft(s){if(!s)return null;const e=parseDate(s);e.setHours(0,0,0,0);
   return Math.round((e-startOfToday())/864e5)}
 function isClosed(j){if(j.closed===true)return true;
   if(j.closesAtISO)return new Date()>=new Date(j.closesAtISO);
-  const r=daysLeft(j.lastDate);return r!==null&&r<=0}
+  const r=daysLeft(j.lastDate);return r!==null&&r<0}
 function getDeadline(j){
   if(isClosed(j))return {text:"अर्ज बंद",cls:"red"};
   const r=daysLeft(j.lastDate);
   if(r===null)return {text:"तारीख साइटवर पहा",cls:"amber"};
   const cls = r<=3 ? "red" : r<=7 ? "amber" : "green";
-  return {text:`अंतिम तारीख: ${formatDate(j.lastDate)}`,cls};
+  return {text:r===0?"आज अंतिम दिवस":`अंतिम तारीख: ${formatDate(j.lastDate)}`,cls};
 }
 function timeAgo(days){
   if(days===0)return "आज";
@@ -1392,8 +1392,9 @@ function renderStrip(){
     const cls = rem<=3?"c-red":rem<=7?"c-amber":"c-yellow";
     let t = rem===0?"आज बंद!":rem===1?"उद्या बंद!":`${rem} दिवस बाकी`;
     if(job.closesAtISO){
-      const h=Math.ceil((new Date(job.closesAtISO)-new Date())/36e5);
-      t = `आज दुपारी 12:00 बंद — ${h} तास`;
+      const deadline = new Date(job.closesAtISO);
+      const time = deadline.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit",hour12:true,timeZone:"Asia/Kolkata"});
+      t = `${time} वाजता बंद`;
     }
     const short = job.title.replace(" भरती 2026","").replace(" भरती","");
     return `<div class="chip ${cls}"><b>${short}</b>
