@@ -199,9 +199,9 @@ body.menu-open .hamburger-line:nth-child(3){transform:translateY(-7px) rotate(-4
 .chip .d{font-weight:800}
 .c-red{background:#fdecea;border-color:#f5b7b1;color:var(--red);animation:pulse 1.6s infinite}
 body.dark .c-red{background:#3d1a1a;border-color:#6b2020;color:#fca5a5}
-.c-amber{background:#fef5e7;border-color:#f0d9b5;color:var(--amber)}
+.c-amber{background:#fef5e7;border-color:#f0d9b5;color:#704000}
 body.dark .c-amber{background:#3d2f1a;border-color:#6b5220;color:#fbbf24}
-.c-yellow{background:#fdf9e6;border-color:#eee3ab;color:#8a7a1a}
+.c-yellow{background:#fdf9e6;border-color:#eee3ab;color:#665400}
 body.dark .c-yellow{background:#3d381a;border-color:#6b6220;color:#eab308}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(192,57,43,.3)}50%{box-shadow:0 0 0 7px rgba(192,57,43,0)}}
 
@@ -607,7 +607,7 @@ footer a{color:#fff;text-decoration:underline}
     <div class="logo-container">
       <div class="logo-wrap">
         <!-- YOUR IMAGE LINK IS NOW ACTIVE -->
-        <img src="https://i.ibb.co/zVkR01N1/logo-png.png" alt="MahaSarkariJobs Logo" class="logo-img">
+        <img src="https://i.ibb.co/zVkR01N1/logo-png.png" alt="MahaSarkariJobs Logo" class="logo-img" width="64" height="64" decoding="async" fetchpriority="high">
         <div class="logo-shine"></div>
       </div>
       <div class="live-dot" title="Live Updates"></div>
@@ -643,7 +643,7 @@ footer a{color:#fff;text-decoration:underline}
   </div>
 </header>
 
-<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true" inert>
   <button class="mobile-menu-close" id="mobileMenuClose" aria-label="बंद करा">✕</button>
   <nav aria-label="मोबाइल नेव्हिगेशन">
     <a href="#" class="mobile-link" data-cat="">🏠 सर्व भरती</a>
@@ -659,7 +659,7 @@ footer a{color:#fff;text-decoration:underline}
   </nav>
 </div>
 
-<!-- HERO -->
+<main id="main-content">\n<!-- HERO -->
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-badge"><span class="pulse-dot"></span> भरती माहिती · अधिकृत जाहिरात तपासा</div>
@@ -753,7 +753,7 @@ footer a{color:#fff;text-decoration:underline}
   <div style="margin-top:6px;font-size:.85rem">वेगळे फिल्टर किंवा शोध शब्द वापरून पहा.</div>
 </div>
 
-<!-- DETAIL VIEW -->
+</main>\n\n<!-- DETAIL VIEW -->
 <div class="detail-overlay" id="detailOverlay" role="dialog" aria-modal="true">
   <div class="detail-header">
     <button class="detail-back" onclick="closeDetail()">← मागे</button>
