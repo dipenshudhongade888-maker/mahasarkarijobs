@@ -107,7 +107,7 @@ def main():
         "",
     ]
     with open("exam-update-report.md", "w", encoding="utf-8") as f:
-        f.write("\\n".join(lines) + "\\n")
+        f.write("\n".join(lines) + "\n")
     print(f"leads={len(unique)}; official_portals={len(PORTALS)}; feed_errors={len(errors)}")
 
 if __name__ == "__main__":
