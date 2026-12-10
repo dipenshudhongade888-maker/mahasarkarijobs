@@ -1,0 +1,60 @@
+name: Daily exam, admit-card and result monitoring
+
+on:
+  push:
+    paths:
+      - "scripts/exam_update_monitor.py"
+      - ".github/workflows/daily-exam-update-monitor.yml"
+  schedule:
+    # 09:30 IST (04:00 UTC) daily
+    - cron: "0 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+
+      - name: Discover exam and result update leads
+        run: python scripts/exam_update_monitor.py
+
+      - name: Create daily exam update review issue
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const fullReport = fs.readFileSync('exam-update-report.md', 'utf8');
+            const maxIssueChars = 60000;
+            const body = fullReport.length > maxIssueChars
+              ? fullReport.slice(0, maxIssueChars) + '\n\n---\n**Issue preview shortened to fit GitHub’s limit. The complete report is attached as a workflow artifact.**'
+              : fullReport;
+            const date = new Date().toISOString().slice(0, 10);
+            const title = `Exam, admit-card and result review — ${date}`;
+            const { owner, repo } = context.repo;
+            const existing = await github.rest.issues.listForRepo({
+              owner, repo, state: 'all', per_page: 100
+            });
+            const alreadyCreated = existing.data.some(issue => issue.title === title && !issue.pull_request);
+            if (!alreadyCreated) {
+              await github.rest.issues.create({ owner, repo, title, body, labels: [] });
+            } else {
+              core.info('Daily exam update issue already exists; skipping duplicate.');
+            }
+
+      - name: Upload complete exam update report
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-exam-update-monitor-report
+          path: exam-update-report.md
+          if-no-files-found: error
