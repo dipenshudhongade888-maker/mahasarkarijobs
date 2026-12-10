@@ -1900,6 +1900,9 @@ menuToggle.addEventListener("click",()=>{
   menuToggle.getAttribute("aria-expanded")==="true"?closeMobileMenu():openMobileMenu();
 });
 mobileMenuClose.addEventListener("click",closeMobileMenu);
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape" && mobileMenu.classList.contains("open")) closeMobileMenu();
+});
 window.addEventListener("resize",()=>{
   if(window.innerWidth>768 && mobileMenu.classList.contains("open")) closeMobileMenu();
 });
