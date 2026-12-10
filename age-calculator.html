@@ -22,7 +22,7 @@ main{max-width:900px;margin:30px auto;padding:0 16px}.intro{text-align:center;ma
 .note{margin-top:18px;padding:13px 15px;border-left:4px solid #e6a23c;background:#fff8e8;border-radius:8px;color:#674b16;font-size:13px}
 footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}footer a{color:var(--navy)}
 @media(max-width:640px){.grid,.details{grid-template-columns:1fr}.panel{padding:17px}.head img{height:44px}.head a{font-size:17px}}
-</style>
+.guide{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;line-height:1.8}.guide h2{color:var(--navy);font-size:20px;margin:22px 0 8px}.guide h2:first-child{margin-top:0}.guide h3{font-size:16px;color:var(--navy);margin:16px 0 5px}.guide p,.guide li{color:#344054}.guide ul,.guide ol{padding-left:22px}.guide .faq{padding:12px 0;border-top:1px solid var(--line)}</style>
 </head>
 <body>
 <header><div class="head"><img src="https://i.ibb.co/zVkR01N1/logo-png.png" alt="MahaSarkariJobs"><a href="./">MahaSarkariJobs</a></div></header>
@@ -44,6 +44,27 @@ footer{text-align:center;color:var(--muted);padding:25px 12px;font-size:13px}foo
 <div class="actions"><button class="btn primary" id="calculate" type="button">वय व पात्रता तपासा</button><button class="btn secondary" id="reset" type="button">रीसेट</button></div>
 <div class="result" id="result" aria-live="polite"></div>
 <div class="note"><b>महत्त्वाची सूचना:</b> हा कॅल्क्युलेटर दिलेल्या तारखा व वयोमर्यादेवर आधारित प्राथमिक गणना करतो. प्रत्येक भरतीतील प्रवर्गनिहाय सूट, अनुभव, अधिवास, शैक्षणिक पात्रता, लिंगनिहाय अटी आणि इतर नियम अधिकृत जाहिरातीतून तपासणे आवश्यक आहे. चुकीची सूट भरल्यास निकालही चुकीचा येऊ शकतो.</div>
+</section>
+<section class="guide" aria-label="वय पात्रता कॅल्क्युलेटर मार्गदर्शक">
+<h2>वय पात्रता कॅल्क्युलेटर कसा वापरावा?</h2>
+<p>सरकारी भरतीमध्ये उमेदवाराचे वय अनेकदा जाहिरातीत दिलेल्या विशिष्ट Cut-off Date रोजी मोजले जाते. आजची तारीख वापरण्याऐवजी संबंधित जाहिरातीत नमूद केलेली तारीख येथे भरा. त्यानंतर जन्मतारीख, किमान वय आणि कमाल वय नोंदवा.</p>
+<ol>
+<li><strong>जन्मतारीख:</strong> शाळा सोडल्याचा दाखला, SSC प्रमाणपत्र किंवा अधिकृत जन्मनोंदीनुसार तारीख भरा.</li>
+<li><strong>Cut-off Date:</strong> जाहिरातीत वय मोजण्यासाठी दिलेली नेमकी तारीख वापरा.</li>
+<li><strong>किमान आणि कमाल वय:</strong> संबंधित पदासाठी जाहिरातीत दिलेली मर्यादा भरा. पदानुसार वयोमर्यादा वेगळी असू शकते.</li>
+<li><strong>प्रवर्ग आणि सूट:</strong> तुमच्या जाहिरातीत लागू असलेली वयोमर्यादेतील सूटच वर्षांमध्ये भरा. कॅल्क्युलेटर कोणतीही सूट आपोआप लागू करत नाही.</li>
+<li><strong>निकाल:</strong> बटण दाबल्यावर Cut-off Date रोजी पूर्ण झालेले वय, प्राथमिक पात्रता आणि पात्र जन्मतारीख कालावधी दिसेल.</li>
+</ol>
+<h2>वयाची गणना कशी होते?</h2>
+<p>वय वर्षे, महिने आणि दिवस या स्वरूपात Cut-off Date पर्यंत मोजले जाते. पात्रतेची प्राथमिक तपासणी करताना पूर्ण झालेली वर्षे वापरली जातात. उदाहरणार्थ, कमाल वय 38 वर्षे असल्यास Cut-off Date रोजी 38 वर्षे पूर्ण असलेला उमेदवार वयोमर्यादेत येऊ शकतो; 39वे वर्ष सुरू झाले असल्यास तो मर्यादेबाहेर जाऊ शकतो. अंतिम अर्थ मात्र संबंधित भरतीच्या नियमांवर अवलंबून असतो.</p>
+<h2>प्रवर्गनिहाय वयोसूटाबाबत काळजी</h2>
+<p>SC, ST, OBC, EWS, VJNT, PwBD, माजी सैनिक आणि इतर प्रवर्गांसाठी सवलती सर्व भरतींमध्ये सारख्या नसतात. काही भरतींमध्ये केंद्र शासनाचे नियम, काहींमध्ये महाराष्ट्र शासनाचे नियम, तर काहींमध्ये स्वतंत्र जाहिरात अटी लागू असतात. Non-Creamy Layer, जात वैधता, दिव्यांग प्रमाणपत्र, सेवा अनुभव किंवा इतर कागदपत्रांच्या अटीही लागू असू शकतात. त्यामुळे फक्त प्रवर्ग निवडल्याने सूट लागू होत नाही; योग्य वर्षे स्वतः भरणे आवश्यक आहे.</p>
+<h2>या कॅल्क्युलेटरच्या मर्यादा</h2>
+<p>हा टूल वयावर आधारित प्राथमिक गणना करतो. तो शैक्षणिक पात्रता, अनुभव, अधिवास, टायपिंग/शारीरिक चाचणी, वैद्यकीय पात्रता, आरक्षण प्रमाणपत्रांची वैधता किंवा इतर निवड निकष तपासत नाही. भरती संस्थेच्या अधिकृत जाहिरातीत दिलेला नियम अंतिम मानावा.</p>
+<h2>वारंवार विचारले जाणारे प्रश्न</h2>
+<div class="faq"><h3>प्रवर्ग निवडल्यावर सूट आपोआप का लागू होत नाही?</h3><p>कारण प्रत्येक भरतीतील सवलत आणि कागदपत्रांच्या अटी वेगळ्या असू शकतात. चुकीची सूट गृहीत धरली जाऊ नये म्हणून ती जाहिरात पाहून स्वतंत्रपणे भरावी लागते.</p></div>
+<div class="faq"><h3>आजची तारीख Cut-off Date म्हणून वापरावी का?</h3><p>नाही. जाहिरातीत दिलेली वय मोजण्याची तारीखच वापरा. जाहिरातीत वेगळी तारीख नसेल तर अधिकृत सूचनेतील संबंधित नियम तपासा.</p></div>
+<div class="faq"><h3>“पात्र” निकाल म्हणजे सरकारी अर्ज मंजूर झाला का?</h3><p>नाही. याचा अर्थ फक्त भरलेल्या वयाच्या अटींनुसार प्राथमिक गणना पात्र दिसते. अंतिम पात्रता भरती संस्थाच तपासते.</p></div>
 </section>
 </main>
 <footer><a href="./">मुख्यपृष्ठावर परत जा</a> · MahaSarkariJobs</footer>
