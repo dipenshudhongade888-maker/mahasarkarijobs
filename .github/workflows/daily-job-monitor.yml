@@ -30,7 +30,11 @@ jobs:
         with:
           script: |
             const fs = require('fs');
-            const body = fs.readFileSync('job-monitor-report.md', 'utf8');
+            const fullReport = fs.readFileSync('job-monitor-report.md', 'utf8');
+            const maxIssueChars = 60000;
+            const body = fullReport.length > maxIssueChars
+              ? fullReport.slice(0, maxIssueChars) + '\n\n---\n**Issue preview shortened to fit GitHub’s 65,536-character limit. The complete report is attached as a workflow artifact.**'
+              : fullReport;
             const date = new Date().toISOString().slice(0, 10);
             const title = `Job leads for review — ${date}`;
             const { owner, repo } = context.repo;
@@ -46,3 +50,10 @@ jobs:
             } else {
               core.info('Daily review issue already exists; skipping duplicate.');
             }
+
+      - name: Upload complete recruitment monitoring report
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-government-job-monitor-report
+          path: job-monitor-report.md
+          if-no-files-found: error
