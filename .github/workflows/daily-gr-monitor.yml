@@ -1,6 +1,10 @@
 name: Daily Maharashtra GR monitoring
 
 on:
+  push:
+    paths:
+      - "scripts/gr_monitor.py"
+      - ".github/workflows/daily-gr-monitor.yml"
   schedule:
     # 09:15 IST (03:45 UTC) daily
     - cron: "45 3 * * *"
@@ -33,7 +37,7 @@ jobs:
             const fullReport = fs.readFileSync('gr-monitor-report.md', 'utf8');
             const maxIssueChars = 60000;
             const body = fullReport.length > maxIssueChars
-              ? fullReport.slice(0, maxIssueChars) + '\\n\\n---\\n**Issue preview shortened to fit GitHub’s limit. The complete report is attached as a workflow artifact.**'
+              ? fullReport.slice(0, maxIssueChars) + '\n\n---\n**Issue preview shortened to fit GitHub’s limit. The complete report is attached as a workflow artifact.**'
               : fullReport;
             const date = new Date().toISOString().slice(0, 10);
             const title = `Maharashtra GR review — ${date}`;
@@ -50,7 +54,7 @@ jobs:
               core.info('Daily GR review issue already exists; skipping duplicate.');
             }
 
-      - name: Upload GR monitoring report
+      - name: Upload complete GR monitoring report
         uses: actions/upload-artifact@v4
         with:
           name: maharashtra-gr-monitor-report
