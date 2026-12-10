@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://dipenshudhongade888-maker.github.io/mahasarkarijobs/sitemap.xml
+Sitemap: https://mahasarkarijobs.pages.dev/sitemap.xml
