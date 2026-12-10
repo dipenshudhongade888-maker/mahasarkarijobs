@@ -25,8 +25,8 @@
 :root{
   --navy:#0b2545; --navy2:#143a66; --saffron:#f4732a;
   --bg:#f2f5f9; --card:#fff; --ink:#1b2334; --muted:#64707f;
-  --line:#e3e8ef; --red:#c0392b; --amber:#b9770e; --green:#1a7a4a;
-  --wa:#25d366; --shadow:0 6px 22px rgba(11,37,69,.10);
+  --line:#e3e8ef; --red:#b42318; --amber:#805500; --green:#176b42;
+  --wa:#117a37; --shadow:0 6px 22px rgba(11,37,69,.10);
   --radius:14px;
 }
 body.dark{
@@ -268,7 +268,7 @@ body.dark .fbtn.on{color:#0d1117}
 /* GRID / CARDS */
 .grid{max-width:1200px;margin:0 auto;display:grid;
   grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;padding:18px 22px 26px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+.card{content-visibility:auto;contain-intrinsic-size:auto 300px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:18px;display:flex;flex-direction:column;gap:11px;position:relative;
   transition:transform .18s,box-shadow .2s,border-color .2s;overflow:hidden}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
@@ -325,7 +325,7 @@ body.dark .v-unverified{background:#2e1412;color:#f87171;border-color:#4d1e1e}
   overflow:hidden;
   background:var(--wa);
   color:#fff;
-  border:1px solid #1fbd5b;
+  border:1px solid #0d5e2c;
   box-shadow:0 3px 10px rgba(37,211,102,.25),inset 0 1px 0 rgba(255,255,255,.35);
 }
 .apply::after{
