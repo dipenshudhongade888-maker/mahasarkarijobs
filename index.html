@@ -1532,7 +1532,7 @@ function cardHTML(j,i){
       ${j.location?`<span>📍 ${j.location}</span>`:""}
       <span class="dd ${d.cls}">📅 ${d.text}</span>
       ${j.applyMode === "offline"
-        ? `<span style="background:var(--amber);color:#fff;border-color:var(--amber);font-weight:800;">📮 ऑफलाइन अर्ज</span>`
+        ? `<span style="background:#f2c46d;color:#4b3200;border-color:#d6a23b;font-weight:800;">📮 ऑफलाइन अर्ज</span>`
         : ""}
     </div>
     ${showCountdown?`<div class="countdown" ${j.closesAtISO?`data-countdown="${j.closesAtISO}"`:`data-days-countdown="${j.lastDate}"`}></div>`:""}
