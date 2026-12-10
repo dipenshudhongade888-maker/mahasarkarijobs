@@ -274,7 +274,8 @@ body.dark .fbtn.on{color:#0d1117}
 .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
   background:var(--catcolor,var(--navy));opacity:.9}
 .card:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:transparent}
-.card.closed{opacity:1;filter:none;background:#f1f3f5;border-color:#d6dbe1}
+.card.closed{opacity:.78;filter:blur(.65px) grayscale(.72);background:#f1f3f5;border-color:#d6dbe1}
+.card.closed .stamp{filter:none;opacity:1}
 .card.closed::before{background:var(--muted)!important}
 .stamp{position:absolute;top:14px;right:14px;background:var(--red);color:#fff;
   font-size:.7rem;font-weight:800;padding:4px 11px;border-radius:6px;transform:rotate(-6deg)}
