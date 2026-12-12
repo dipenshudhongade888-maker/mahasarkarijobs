@@ -48,7 +48,7 @@ button{font-family:inherit}
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: floatLogo 4s ease-in-out infinite;
+  animation: none;
   margin-right: 14px;
   flex-shrink: 0;
 }
@@ -58,7 +58,7 @@ button{font-family:inherit}
   position: relative;
   overflow: hidden;
   border-radius: 8px;
-  animation: glowPulse 2.5s infinite alternate;
+  animation: none;
   display: flex;
   align-items: center;
 }
@@ -67,11 +67,13 @@ button{font-family:inherit}
   height: 100%;
   width: auto;
   object-fit: contain;
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  transition: none;
+  filter: none;
+  image-rendering: auto;
 }
 
 .logo-container:hover .logo-img {
-  transform: scale(1.1);
+  transform: none;
 }
 
 .logo-shine {
@@ -610,7 +612,7 @@ footer a{color:#fff;text-decoration:underline}
     <div class="logo-container">
       <div class="logo-wrap">
         <!-- YOUR IMAGE LINK IS NOW ACTIVE -->
-        <img src="assets/favicon.png" alt="MahaSarkariJobs चिन्ह" class="logo-img" width="64" height="64" decoding="async" fetchpriority="high">
+        <img src="https://i.ibb.co/zVkR01N1/logo-png.png" alt="MahaSarkariJobs चिन्ह" class="logo-img" decoding="async" fetchpriority="high">
         <div class="logo-shine"></div>
       </div>
       <div class="live-dot" title="Live Updates"></div>
