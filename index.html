@@ -219,7 +219,7 @@ body.dark .c-yellow{background:#3d381a;border-color:#6b6220;color:#eab308}
 .gr-tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:13px}
 .gr-tag{font-size:.72rem;font-weight:700;padding:5px 9px;border-radius:999px;background:#e6fffa;color:#115e59;border:1px solid #b7eee3}
 .gr-card{margin-top:18px;padding:20px;border:1px solid var(--border);border-radius:14px;background:var(--card);text-align:left}
-.gr-scroll-list{max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 4px 0;scrollbar-width:thin;scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.gr-scroll-list{max-height:560px;overflow-y:auto;overscroll-behavior:contain;padding:0 8px 4px 0;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
 .gr-scroll-list::-webkit-scrollbar{width:7px}
 .gr-scroll-list::-webkit-scrollbar-thumb{background:#8bc9bd;border-radius:8px}
 @media(max-width:600px){.gr-scroll-list{max-height:520px}}
@@ -2270,35 +2270,6 @@ function init(){
 init();
 </script>
 
-<script>
-/* Smooth mouse-wheel scrolling for the GR list */
-(function(){
-  const list = document.querySelector('.gr-scroll-list');
-  if (!list || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let target = list.scrollTop;
-  let frame = 0;
-  list.addEventListener('wheel', function(event){
-    if (event.ctrlKey || event.shiftKey) return;
-    const max = list.scrollHeight - list.clientHeight;
-    if (max <= 0) return;
-    const delta = event.deltaY * (event.deltaMode === 1 ?  lineHeight() : event.deltaMode === 2 ? list.clientHeight : 1);
-    if ((delta < 0 && list.scrollTop <= 0) || (delta > 0 && list.scrollTop >= max)) return;
-    event.preventDefault();
-    target = Math.max(0, Math.min(max, (frame ? target : list.scrollTop) + delta));
-    if (!frame) animate();
-  }, {passive:false});
-  function lineHeight(){ return 40; }
-  function animate(){
-    const distance = target - list.scrollTop;
-    if (Math.abs(distance) < 0.7) {
-      list.scrollTop = target;
-      frame = 0;
-      return;
-    }
-    list.scrollTop += distance * 0.16;
-    frame = requestAnimationFrame(animate);
-  }
-})();
-</script>
+
 </body>
 </html>
