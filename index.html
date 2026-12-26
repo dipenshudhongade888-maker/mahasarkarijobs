@@ -1803,6 +1803,18 @@ const JOBS = [
     verificationStatus:"verified", addedDaysAgo:0, views:0
   }
 ];
+/* Exclude non-permanent / training-only vacancies from all public job feeds. */
+const EXCLUDED_JOB_SLUGS = new Set([
+  "jobs/abdm-maharashtra-recruitment-2026",
+  "jobs/bmc-hbt-aapla-dawakhana-recruitment-dec-2026",
+  "jobs/bmc-contract-medical-officer-recruitment-2026",
+  "jobs/icmr-consultant-mipp-unit-recruitment-2026",
+  "jobs/icmr-young-professional-recruitment-2026",
+  "jobs/iocl-pipelines-division-apprentice-2026",
+  "jobs/nehru-science-centre-trainee-craft-recruitment-2026"
+]);
+const VISIBLE_JOBS = JOBS.filter(j => !EXCLUDED_JOB_SLUGS.has(j.seoUrl || ""));
+
 
 /* ================================================================
    STORAGE
@@ -1897,7 +1909,7 @@ function toast(msg,icon="✓"){
    URGENT STRIP
 ================================================================ */
 function renderStrip(){
-  const urgent = JOBS.filter(j=>!isClosed(j)).map(j=>({job:j,
+  const urgent = VISIBLE_JOBS.filter(j=>!isClosed(j)).map(j=>({job:j,
     rem:j.closesAtISO?Math.ceil((new Date(j.closesAtISO)-new Date())/864e5):daysLeft(j.lastDate)
   })).filter(i=>i.rem!==null&&i.rem<=35).sort((a,b)=>a.rem-b.rem);
 
@@ -2006,7 +2018,7 @@ function cardHTML(j,i){
    DETAIL VIEW
 ================================================================ */
 function openDetail(i){
-  const j = JOBS[i];
+  const j = VISIBLE_JOBS[i];
   const c = CAT[j.cat];
   const d = getDeadline(j);
   const closed = isClosed(j);
@@ -2198,7 +2210,7 @@ function closeDetail(){
    SAVE / SHARE / REMIND
 ================================================================ */
 function toggleSave(i){
-  const t = JOBS[i].title;
+  const t = VISIBLE_JOBS[i].title;
   if(saved.has(t)){saved.delete(t);toast("सेव्हमधून काढलं","♡")}
   else{saved.add(t);toast("सेव्ह केलं! ब्राउझरमध्ये जतन होईल","♥")}
   store.set("saved",[...saved]);
@@ -2212,7 +2224,7 @@ function updateSavedCount(){
 }
 
 function openShare(i){
-  const j = JOBS[i];
+  const j = VISIBLE_JOBS[i];
   const text = `🔥 ${j.title}\n🏢 ${j.org}\n⏰ अंतिम तारीख: ${formatDate(j.lastDate)}\n👉 MahaSarkariJobs वर पहा`;
   const url = location.href;
   const full = encodeURIComponent(text+"\n"+url);
@@ -2245,7 +2257,7 @@ function nativeShare(enc){
 }
 
 async function remindMe(i){
-  const j = JOBS[i];
+  const j = VISIBLE_JOBS[i];
   if(!j.lastDate){toast("तारीख उपलब्ध नाही","⚠");return}
   if("Notification" in window && Notification.permission==="default"){
     await Notification.requestPermission();
@@ -2262,7 +2274,7 @@ async function remindMe(i){
 function checkReminders(){
   if(!("Notification" in window)||Notification.permission!=="granted")return;
   const reminders = store.get("reminders",[]);
-  JOBS.forEach(j=>{
+  VISIBLE_JOBS.forEach(j=>{
     if(!reminders.includes(j.title))return;
     const r = daysLeft(j.lastDate);
     if(r===1||r===0){
@@ -2281,7 +2293,7 @@ function render(){
   const q = document.getElementById("q").value.trim().toLowerCase();
   const sort = document.getElementById("sortBy").value;
 
-  const items = JOBS.map((j,i)=>({job:j,i}));
+  const items = VISIBLE_JOBS.map((j,i)=>({job:j,i}));
 
   let pool = items.filter(({job})=>{
     if(currentFilter && job.cat!==currentFilter) return false;
@@ -2321,7 +2333,7 @@ function render(){
    FILTERS
 ================================================================ */
 function buildFilters(){
-  const cats = [...new Set(JOBS.map(j=>j.cat))];
+  const cats = [...new Set(VISIBLE_JOBS.map(j=>j.cat))];
   document.getElementById("filters").innerHTML =
     `<button class="fbtn on" data-c="">सर्व</button>` +
     cats.map(c=>`<button class="fbtn" data-c="${c}">${CAT[c].label}</button>`).join("");
@@ -2455,8 +2467,8 @@ function showSkeleton(){
 function init(){
   applyDark(store.get("dark",false));
 
-  const activeN = JOBS.filter(j=>!isClosed(j)).length;
-  const closingN = JOBS.filter(j=>{const r=daysLeft(j.lastDate);return !isClosed(j)&&r!=null&&r<=7}).length;
+  const activeN = VISIBLE_JOBS.filter(j=>!isClosed(j)).length;
+  const closingN = VISIBLE_JOBS.filter(j=>{const r=daysLeft(j.lastDate);return !isClosed(j)&&r!=null&&r<=7}).length;
   document.getElementById("statActive").textContent = activeN;
   document.getElementById("statClosing").textContent = closingN;
   document.getElementById("cntAll").textContent = activeN;
